@@ -1,0 +1,69 @@
+name: 捷停车
+
+description: 每日签到 / 浏览找优惠 / 浏览车位优选。首次使用先用微信打开「捷停车」小程序抓取登录态（约 30 天有效），之后每天 08:30 自动执行，也可在脚本页手动触发「捷停车-手动执行」。
+
+author: Muse（由 Loon/QX/Surge 版 jtc.js 转换）
+
+scriptings:
+
+  - http_response:
+
+      name: 捷停车抓token
+
+      match: '^https?:\/\/www\.jslife\.com\.cn\/wxhttp\/'
+
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/jtc/jtc.js
+
+      body_required: true
+
+      max_size: 1048576
+
+      timeout: 20
+
+  - schedule:
+
+      name: 捷停车签到
+
+      cron: '30 8 * * *'
+
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/jtc/jtc.js
+
+      timeout: 300
+
+      env:
+
+        JTC_DO_BROWSE: 'true'
+
+        JTC_VIDEO_MAX: '0'
+
+        JTC_ENABLE_REPORT: 'true'
+
+        JTC_NOTIFY: 'true'
+
+        JTC_DEBUG_TASKS: 'false'
+
+  - generic:
+
+      name: 捷停车-手动执行
+
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/jtc/jtc.js
+
+      timeout: 300
+
+      env:
+
+        JTC_DO_BROWSE: 'true'
+
+        JTC_VIDEO_MAX: '0'
+
+        JTC_ENABLE_REPORT: 'true'
+
+        JTC_NOTIFY: 'true'
+
+        JTC_DEBUG_TASKS: 'false'
+
+mitm:
+
+  hostnames:
+
+    - www.jslife.com.cn
