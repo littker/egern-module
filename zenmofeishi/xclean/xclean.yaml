@@ -1,0 +1,35 @@
+name: "XClean"
+description: "XClean（由 ZenmoFeiShi/Qx 转换）"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: XClean.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_response:
+      name: "XClean XClean"
+      match: "^https?:\\/\\/(?:x\\.com\\/i\\/api|api\\.x\\.com)\\/graphql\\/[^\\/?]+\\/(HomeTimeline|HomeLatestTimeline|TweetDetail|UserTweets|UserTweetsAndReplies|UserMedia|UserOriginalsTimeline|UserRepliesTimeline|UserRepostsTimeline|UserPhotoTimeline|UserVideoTimeline|UserHighlightsTweets|UserArticlesTweets|UserSuperFollowTweets|UserLiveTimeline|SearchTimeline|ListLatestTweetsTimeline|ListRankedTweetsTimeline|CommunityTweetsTimeline|ExplorePage|GenericTimelineById|Bookmarks|BookmarkFolderTimeline|Likes)\\/?(?:\\?|$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xclean/XClean.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "XClean XClean"
+      match: "^https:\\/\\/x\\.com\\/(?!i\\/api\\/|sw\\.js|manifest\\.json)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xclean/XClean.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "XClean XClean"
+      match: "^https:\\/\\/abs\\.twimg\\.com\\/x-web\\/xchat\\/embed\\/(?:[a-f0-9]{40}\\/)?assets\\/isStringUnion-[A-Za-z0-9_-]+\\.js(?:\\?[^#]*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xclean/XClean.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "x.com"
+    - "api.x.com"
+    - "abs.twimg.com"

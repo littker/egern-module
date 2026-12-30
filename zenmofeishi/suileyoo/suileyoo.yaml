@@ -1,0 +1,28 @@
+name: "随乐游 签到"
+description: "随乐游 签到（由 ZenmoFeiShi/Qx 转换）；首次使用先打开对应 App/小程序抓取登录态，之后按定时任务自动运行"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: docs/qx/suileyoo.snippet, SLY.js
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_request:
+      name: "随乐游 签到 SLY"
+      match: "^https:\\/\\/m\\.suileyoo\\.com\\/api\\/user\\/profile"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/suileyoo/SLY.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - schedule:
+      name: "随乐游"
+      cron: "1 0 * * *"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/suileyoo/SLY.js
+      timeout: 300
+  - generic:
+      name: "随乐游-手动执行"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/suileyoo/SLY.js
+      timeout: 300
+
+mitm:
+  hostnames:
+    - "m.suileyoo.com"

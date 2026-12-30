@@ -1,0 +1,55 @@
+name: "T3出行"
+description: "T3出行（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: T3.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/api\\/ad\\/act\\/v1\\/notoken\\/popup"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/api\\/ad\\/act\\/v1\\/notoken\\/negativeScreen"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/open-app-api\\/api\\/intime\\/push\\/offline\\/pull"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/api\\/ad\\/act\\/v1\\/notoken\\/addressUp"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/api\\/v1\\/ad\\/getNotices"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/notoken\\/api\\/v1\\/resource\\/getPageSceneListData"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/api\\/v1\\/resource\\/getTripRemind"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/common-app-api\\/api\\/passenger\\/v1\\/getCardInfo"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/api\\/v3\\/resource\\/bottom"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-app-api\\/notoken\\/api\\/home\\/v\\d\\/leftmenu"
+    location: "http://reject-dict/"
+  - match: "^http:\\/\\/.+\\/resolve"
+    location: "http://reject/"
+
+body_rewrites:
+  - response_jq:
+      match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/solution-passenger-api\\/notoken\\/trip\\/api\\/solution\\/passenger\\/open\\/getHomeMenuList"
+      filter: ".data.baseMenuList |= map(select(.menuId == \"100001\" or .menuId == \"100018\" or .menuId == \"100046\")) | .data.subMenuList = []"
+  - response_jq:
+      match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/notoken\\/api\\/v\\d\\/ad\\/getNegativescreen"
+      filter: ".data = null"
+  - response_jq:
+      match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/notoken\\/api\\/v\\d\\/ad\\/getActivityPopup"
+      filter: ".data = null"
+  - response_jq:
+      match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/notoken\\/api\\/v\\d\\/ad\\/getNotices"
+      filter: ".data = null"
+  - response_jq:
+      match: "^https:\\/\\/passenger\\.t3go\\.cn(:\\d+)?\\/passenger-activity-api\\/notoken\\/api\\/v\\d\\/resourceLocation\\/floating"
+      filter: ".data = null"
+
+mitm:
+  hostnames:
+    - "*.t3go.cn"
+    - "124.71.144.189"
+    - "123.60.34.69"
+    - "121.36.220.180"
+    - "121.37.134.39"

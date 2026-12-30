@@ -1,0 +1,19 @@
+name: "表盘专辑 解锁会员"
+description: "表盘专辑 解锁会员（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: docs/qx/bpzj.snippet, BPZJ.js
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_response:
+      name: "表盘专辑 解锁会员 BPZJ"
+      match: "^https:\\/\\/buy\\.itunes\\.apple\\.com\\/verifyReceipt"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bpzj/BPZJ.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "buy.itunes.apple.com"

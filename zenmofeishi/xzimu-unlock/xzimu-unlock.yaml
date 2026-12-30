@@ -1,0 +1,41 @@
+name: "X字幕 (xzimu) 无限翻译次数"
+description: "X字幕 (xzimu) 无限翻译次数（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: xzimu-unlock.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_response:
+      name: "X字幕 (xzimu) 无限翻译次数 xzimu-unlock"
+      match: "^http:\\/\\/apps\\.tltgame\\.com\\/api\\/user\\/updateStatus"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xzimu-unlock/xzimu-unlock.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_request:
+      name: "X字幕 (xzimu) 无限翻译次数 xzimu-unlock"
+      match: "^http:\\/\\/apps\\.tltgame\\.com\\/api\\/task\\/offline\\/post"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xzimu-unlock/xzimu-unlock.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "X字幕 (xzimu) 无限翻译次数 xzimu-unlock"
+      match: "^http:\\/\\/apps\\.tltgame\\.com\\/api\\/task\\/offline\\/post"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xzimu-unlock/xzimu-unlock.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_request:
+      name: "X字幕 (xzimu) 无限翻译次数 xzimu-unlock"
+      match: "^http:\\/\\/47\\.251\\.39\\.178:18080\\/task\\/runSegment"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xzimu-unlock/xzimu-unlock.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "apps.tltgame.com"
+    - "47.251.39.178"

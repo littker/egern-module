@@ -1,0 +1,63 @@
+name: "腾讯视频净化"
+description: "去除开屏广告、视频播放前广告、底部的多余 tap 栏、我的页面美化、我的界面顶部广告"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: TxvideoAD.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+rules:
+  - domain:
+      match: "iacc.stgw.qq.com"
+      policy: REJECT
+  - domain:
+      match: "tacc.video.qq.com"
+      policy: REJECT
+
+scriptings:
+  - http_request:
+      name: "腾讯视频净化 Txvideoad"
+      match: "^https?:\\/\\/i\\.video\\.qq\\.com\\/(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txvideoad/Txvideoad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯视频净化 Txvideoad"
+      match: "^https?:\\/\\/i\\.video\\.qq\\.com\\/(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txvideoad/Txvideoad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯视频净化 Txvideoad"
+      match: "^https?:\\/\\/iacc\\.qq\\.com\\/(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txvideoad/Txvideoad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯视频净化 Txvideoad"
+      match: "^https?:\\/\\/config\\.ab\\.qq\\.com\\/tab\\/GetTabRemoteConfig(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txvideoad/Txvideoad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯视频净化 Txvideoad"
+      match: "^https:\\/\\/rdelivery\\.qq\\.com\\/v1\\/sdkconfig\\/get(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txvideoad/Txvideoad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "i.video.qq.com"
+    - "iacc.qq.com"
+    - "config.ab.qq.com"
+    - "rdelivery.qq.com"

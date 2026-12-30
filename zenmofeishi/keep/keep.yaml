@@ -1,0 +1,44 @@
+name: "Keep净化"
+description: "Keep净化（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: Keep.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+rules:
+  - domain:
+      match: "hc-ssp.sm.cn"
+      policy: REJECT
+  - domain:
+      match: "httpdns.calorietech.com"
+      policy: REJECT
+
+url_rewrites:
+  - match: "^https:\\/\\/api\\.gotokeep\\.com\\/messenger\\/v\\d\\/conversations\\/unread"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/kad\\.gotokeep\\.com\\/op-engine-webapp\\/v\\d\\/ad"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/api\\.gotokeep\\.com\\/op-engine-webapp\\/v\\d\\/ad\\/preload"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotHashtag\\/list"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotCourse\\/list"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/hotword\\/list"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/api\\.gotokeep\\.com\\/search\\/v\\d\\/default\\/keyword\\/list"
+    location: "http://reject-dict/"
+
+body_rewrites:
+  - response_jq:
+      match: "^https:\\/\\/api\\.gotokeep\\.com\\/athena\\/v\\d\\/people\\/my"
+      filter: "del(.data.memberInfo) | .data.groupTags |= map(select(.tags | all(.name != \"订单与钱包\" and .name != \"我的团队\" and .name != \"帮助中心\")))"
+  - response_jq:
+      match: "^https:\\/\\/api\\.gotokeep\\.com\\/config\\/v\\d\\/basic"
+      filter: ".data.coursePageConfigs.courseTabs |= map(select(.name != \"直播\" and .name != \"会员\")) | .data.bottomBarControl.tabs |= map(select(.name != \"商城\" and .name != \"课程\" and .name != \"今日\"))"
+
+mitm:
+  hostnames:
+    - "kad.gotokeep.com"
+    - "42.187.199.248"
+    - "api.gotokeep.com"

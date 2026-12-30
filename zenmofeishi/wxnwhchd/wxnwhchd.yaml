@@ -1,0 +1,36 @@
+name: "皖小能/芜湖充换电 签到"
+description: "皖小能/芜湖充换电 签到（由 ZenmoFeiShi/Qx 转换）；首次使用先打开对应 App/小程序抓取登录态，之后按定时任务自动运行"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: docs/qx/wxnwhchd.snippet, wxnwhchd.js
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_response:
+      name: "皖小能/芜湖充换电 签到 wxnwhchd"
+      match: "^https:\\/\\/(?:ahzhyy|ahzhyy-xcx)\\.ahcce\\.com\\/(?:api\\/+)?recharge-(mini-program\\/mt|mobile\\/app)\\/auth\\/(appletLogin|token|appAuth)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxnwhchd/wxnwhchd.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_request:
+      name: "皖小能/芜湖充换电 签到 wxnwhchd"
+      match: "^https:\\/\\/(?:ahzhyy|ahzhyy-xcx)\\.ahcce\\.com\\/(?:api\\/+)?recharge-(mini-program\\/mt|mobile\\/app)\\/"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxnwhchd/wxnwhchd.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - schedule:
+      name: "皖小能与芜湖充换电每日签到"
+      cron: "35 8 * * *"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxnwhchd/wxnwhchd.js
+      timeout: 300
+  - generic:
+      name: "皖小能与芜湖充换电每日签到-手动执行"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxnwhchd/wxnwhchd.js
+      timeout: 300
+
+mitm:
+  hostnames:
+    - "ahzhyy-xcx.ahcce.com"
+    - "ahzhyy.ahcce.com"

@@ -1,0 +1,57 @@
+name: "贴吧净化"
+description: "贴吧净化（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事、app2smile、可莉"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: TB.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+rules:
+  - domain:
+      match: "afd.baidu.com"
+      policy: REJECT
+  - domain:
+      match: "mobads.baidu.com"
+      policy: REJECT
+
+url_rewrites:
+  - match: "^https:\\/\\/tiebac\\.baidu\\.com\\/c\\/u\\/chat\\/getChatSubscriptionList"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/tiebac\\.baidu\\.com\\/c\\/f\\/search\\/discover"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/tiebac\\.baidu\\.com\\/c\\/f\\/forum\\/forumGuide"
+    location: "http://reject-dict/"
+
+body_rewrites:
+  - response_jq:
+      match: "^https:\\/\\/tiebac\\.baidu\\.com\\/livefeed\\/feed"
+      filter: "del(.data.banner.items)"
+  - response_jq:
+      match: "^https:\\/\\/tiebac\\.baidu\\.com\\/c\\/f\\/sidebar\\/home"
+      filter: "del(.vip_banner, .tools)"
+  - response_jq:
+      match: "^https:\\/\\/tiebac\\.baidu\\.com\\/c\\/u\\/user\\/profile"
+      filter: "del(.banner, .duxiaoman_entry, .recom_naws_list, .vip_banner, .namoaixud_entry, .user.user_growth, .zone_info[1].commerce, .zone_info[2].banner, .zone_info[0].common_func, .zone_info[3].game, .zone_info[4].auxiliary_func) | .custom_grid |= map(select(.type != 60 and .type != 53 and .type != 58 and .type != 50 and .type != 10 and .type != 64 and .type != 51 and .type != 52 and .type != 55 and .type != 57 and .type != 62))"
+  - response_jq:
+      match: "^https:\\/\\/tieba\\.baidu\\.com\\/c\\/f\\/frs\\/frsBottom"
+      filter: "del(.card_activity.small_card, .card_activity.big_card, .ai_chatroom_guide)"
+
+scriptings:
+  - http_response:
+      name: "贴吧净化 tieba-json"
+      match: "^http(s:\\/\\/tiebac|:\\/\\/c\\.tieba)\\.baidu\\.com\\/(c\\/f\\/(frs\\/(page|threadlist|generalTabList)|pb\\/page|excellent\\/personalized)$|tiebaads\\/commonbatch|c\\/s\\/sync$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tb/tieba-json.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "贴吧净化 tieba-proto"
+      match: "^http(s:\\/\\/tiebac|:\\/\\/c\\.tieba)\\.baidu\\.com\\/c\\/f\\/(frs\\/(page|threadlist|generalTabList)|pb\\/page|excellent\\/personalized)\\?cmd"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tb/tieba-proto.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "tieba.baidu.com"
+    - "tiebac.baidu.com"

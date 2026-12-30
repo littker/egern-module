@@ -1,0 +1,99 @@
+name: "微信小程序净化合集"
+description: "微信小程序净化合集（由 ZenmoFeiShi/Qx 转换）"
+author: "ZenmoFeiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: WxPureDominion.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https:\\/\\/energy\\.xiaojukeji\\.com\\/mission\\/api\\/page\\/activityInfo"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/energy\\.xiaojukeji\\.com\\/mission\\/api\\/page\\/getPageDetail"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/energy\\.xiaojukeji\\.com\\/energy\\/hummer\\/api\\/resource\\/display"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/energy\\.xiaojukeji\\.com\\/am\\/marketing\\/api\\/member\\/facade\\/charge\\/personal\\/center"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/gw3\\.ykccn\\.com\\/api\\/omp\\/mt\\/enterpriseWeChatConfig\\/app\\/queryCityConfig"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/gw3\\.ykccn\\.com\\/api\\/omp\\/mt\\/appAdvertising\\/queryAdvertisingByParams"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/gw3\\.ykccn\\.com\\/api\\/omp\\/mt\\/charge\\/activity\\/package\\/newest"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/wxorderextend\\/banner\\/get"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/wxorderextend\\/banner\\/get"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/xcxhomeapi\\/aggregator\\/index"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/mytourapi\\/mytrip\\/blankflight"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/membermessageuserapi\\/message\\/list"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/wechatmypubapi\\/myInfo\\/messageBox"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/membermessageuserapi\\/category\\/getCategory"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/homemarketapi\\/search\\/recommend"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/mytourapi\\/blankpage\\/recommendList"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/homemarketapi\\/aggregator\\/index"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/wxocbdapi\\/adService\\/getAd"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/homemarketapi\\/aggregator\\/index"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/xcxhomeapi\\/home\\/converge"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/platformpubapi\\/customer\\/lead\\/getInfo"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/mytourapi\\/mytrip\\/toptips"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/vacation\\/webapp\\/tailor\\/miniHomeConfig"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/wireless\\/monitor\\/wx\\/common\\/compressevent"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/wx\\.17u\\.cn\\/wechatmypubapi\\/myInfo\\/listIcons"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/a1d5b283e-wx621112590b635086\\.sh\\.wxgateway\\.com\\/xcxhomeapi\\/home\\/screen"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/mapi\\.dianping\\.com\\/baymax\\/adrec\\/getrecads"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/mapi\\.dianping\\.com\\/baymax\\/getSlotAds"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/web\\.meituan\\.com\\/api\\/miniprogram\\/my\\/novelZone"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/web\\.meituan\\.com\\/api\\/miniprogram\\/my\\/resources"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/npay\\.meituan\\.com\\/conch\\/flow\\/mypage-wallet-info"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/web\\.meituan\\.com\\/newUser\\/returnMoney\\/popWindow"
+    location: "http://reject-dict/"
+
+scriptings:
+  - http_response:
+      name: "微信小程序净化合集 MeiTuanNoAd"
+      match: "^https:\\/\\/web\\.meituan\\.com\\/api\\/miniprogram\\/tabbar\\/all\\/query"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxpuredominion/MeiTuanNoAd.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "微信小程序净化合集 MeiTuanNoAd"
+      match: "^https:\\/\\/web\\.meituan\\.com\\/api\\/miniprogram\\/index\\/aggregate"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxpuredominion/MeiTuanNoAd.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "energy.xiaojukeji.com"
+    - "gw3.ykccn.com"
+    - "wx.17u.cn"
+    - "web.meituan.com"
+    - "npay.meituan.com"
+    - "mapi.dianping.com"
+    - "a1d5b283e-wx621112590b635086.sh.wxgateway.com"
+    - "apimobile.meituan.com"

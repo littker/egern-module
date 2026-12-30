@@ -1,0 +1,31 @@
+name: "途虎养车净化"
+description: "途虎养车净化（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: TH.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https:\\/\\/mkt-gateway\\.tuhu\\.cn\\/mkt-scene-marketing-service\\/api\\/scene\\/queryScheme"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/mkt-gateway\\.tuhu\\.cn\\/mkt-push-message-box\\/banner\\/cms\\/getIndexBanner"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/cl-gateway\\.tuhu\\.cn\\/cl-common-api\\/api\\/personalCenter\\/getAutoSuperConfig"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/mkt-gateway\\.tuhu\\.cn\\/mkt-cms\\/circle\\/recommend\\/v3"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/mkt-gateway\\.tuhu\\.cn\\/mlp-product-search-api\\/search\\/helper\\/defaultAndHotWord"
+    location: "http://reject-dict/"
+
+body_rewrites:
+  - response_jq:
+      match: "^https:\\/\\/cl-gateway\\.tuhu\\.cn\\/cl-shop-api\\/shopTab\\/getModuleForC"
+      filter: "del(.data.bannersList) | .data.cmsList |= map(select(.bottomMargin != 12))"
+  - response_jq:
+      match: "^https:\\/\\/cl-gateway\\.tuhu\\.cn\\/cl-common-api\\/api\\/personalCenter\\/getCmsModuleList"
+      filter: ".data.cmsList |= map(select(.moduleTypeId != 90 and .moduleTypeId != 17 and .moduleTypeId != 13 and .moduleTypeId != 35 and .moduleTypeId != 10 and .moduleTypeId != 7 and .mainTitle != \"保养超值卡\" and .mainTitle != \"特价团购\" and .mainTitle != \"合作加盟\" and .mainTitle != \"抖音团购券兑换\" and .mainTitle != \"集团客户\" and .mainTitle != \"美团兑换\" and .mainTitle != \"评价途虎\"))"
+
+mitm:
+  hostnames:
+    - "mkt-gateway.tuhu.cn"
+    - "cl-gateway.tuhu.cn"

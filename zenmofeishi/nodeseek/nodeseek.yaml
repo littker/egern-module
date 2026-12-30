@@ -1,0 +1,28 @@
+name: "NS论坛 签到"
+description: "NS论坛 签到（由 ZenmoFeiShi/Qx 转换）；首次使用先打开对应 App/小程序抓取登录态，之后按定时任务自动运行"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: docs/qx/nodeseek.snippet, Nodeseek_NsCheckin.js
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_request:
+      name: "NS论坛 签到 Nodeseek_NsCheckin"
+      match: "^https:\\/\\/www\\.nodeseek\\.com\\/api\\/account\\/getInfo\\/\\d+\\?readme=1$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/nodeseek/Nodeseek_NsCheckin.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - schedule:
+      name: "NS🍗签到"
+      cron: "1 0 * * *"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/nodeseek/Nodeseek_NsCheckin.js
+      timeout: 300
+  - generic:
+      name: "NS🍗签到-手动执行"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/nodeseek/Nodeseek_NsCheckin.js
+      timeout: 300
+
+mitm:
+  hostnames:
+    - "www.nodeseek.com"

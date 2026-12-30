@@ -1,0 +1,21 @@
+name: "顺丰app净化"
+description: "顺丰app净化（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: SF.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https:\\/\\/ccsp-egmas\\.sf-express\\.com\\/cx-app-video\\/video\\/app\\/video\\/labelClusterList"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/ucmp\\.sf-express\\.com\\/proxy\\/esgcempcore\\/memberGoods\\/pointMallService\\/goodsList"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/ccsp-egmas\\.sf-express\\.com\\/cx-app-base\\/base\\/app\\/ad\\/queryInfoFlow"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/ccsp-egmas\\.sf-express\\.com\\/cx-app-base\\/base\\/app\\/bms\\/queryRecommend"
+    location: "http://reject-dict/"
+
+mitm:
+  hostnames:
+    - "ucmp.sf-express.com"
+    - "ccsp-egmas.sf-express.com"

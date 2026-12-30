@@ -1,0 +1,69 @@
+name: "B站gRPC数据包净化"
+description: "B站gRPC数据包净化（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: bili_view_ad_rewrite.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https:\\/\\/cm\\.bilibili\\.com\\/cm\\/api\\/(conversion|fees)\\/"
+    location: "http://reject-dict/"
+  - match: "^https:\\/\\/dataflow\\.biliapi\\.com\\/log\\/pbmobile\\/"
+    location: "http://reject-200/"
+  - match: "^https:\\/\\/api-pt\\.chuangyuejoy\\.com\\/ad\\/"
+    location: "http://reject-dict/"
+
+body_rewrites:
+  - response_jq:
+      match: "^https?:\\/\\/api\\.bilibili\\.com\\/x\\/vip\\/window\\/list\\?"
+      filter: ".data.list = []"
+  - response_jq:
+      match: "^https?:\\/\\/api\\.bilibili\\.com\\/x\\/vip\\/web\\/vip_center\\/(v2|modules)"
+      filter: ".data.benefits = [] | .data.welfare = null | .data.free_welfare = null | .data.draw_cards_welfare = null | .data.draw_cards_welfare_v2 = null"
+
+scriptings:
+  - http_response:
+      name: "B站gRPC数据包净化 bili_view_ad"
+      match: "^https:\\/\\/app\\.bilibili\\.com\\/bilibili\\.app\\.viewunite\\.v1\\.View\\/View$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bili-view-ad-rewrite/bili_view_ad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "B站gRPC数据包净化 bili_view_ad"
+      match: "^https:\\/\\/app\\.bilibili\\.com\\/bilibili\\.app\\.playerunite\\.v1\\.Player\\/PlayViewUnite$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bili-view-ad-rewrite/bili_view_ad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "B站gRPC数据包净化 bili_view_ad"
+      match: "^https:\\/\\/app\\.bilibili\\.com\\/bilibili\\.app\\.interface\\.v1\\.Search\\/DefaultWords$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bili-view-ad-rewrite/bili_view_ad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "B站gRPC数据包净化 bili_view_ad"
+      match: "^https:\\/\\/app\\.bilibili\\.com\\/bilibili\\.app\\.show\\.v1\\.Popular\\/Index$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bili-view-ad-rewrite/bili_view_ad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "B站gRPC数据包净化 bili_view_ad"
+      match: "^https:\\/\\/app\\.bilibili\\.com\\/bilibili\\.app\\.dynamic\\.v2\\.Dynamic\\/DynAll$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bili-view-ad-rewrite/bili_view_ad.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "*bili*"
+    - "api-pt.chuangyuejoy.com"

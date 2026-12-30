@@ -1,0 +1,86 @@
+name: "YouTube 自动增强"
+description: "去广告、自动最高画质、Shorts 与首页推荐过滤、原生简体字幕与独立翻译"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: Youtube.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!dclk_video_ads).+?&ctier=L(&.+?),ctier,(.+)"
+    location: "https://$1$2$3"
+    status_code: 302
+  - match: "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/(?!(dclk_video_ads|videoplayback\\?|initplayback(?:\\?|$))).+[?&]oad(?:=|&|$)"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/(www|s)\\.youtube\\.com\\/api\\/stats\\/ads"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/(www|s)\\.youtube\\.com\\/(pagead|ptracking)"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/s\\.youtube\\.com\\/api\\/stats\\/qoe\\?adcontext"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player\\/ad_break(?:\\?.*)?$"
+    location: "http://reject-200/"
+
+scriptings:
+  - http_request:
+      name: "YouTube 自动增强 yt-auto-header"
+      match: "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/log_event(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/yt-auto-header.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_request:
+      name: "YouTube 自动增强 yt-auto-request"
+      match: "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/player(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/yt-auto-request.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_request:
+      name: "YouTube 自动增强 yt-auto-request"
+      match: "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/initplayback(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/yt-auto-request.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_request:
+      name: "YouTube 自动增强 yt-auto-request"
+      match: "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/videoplayback(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/yt-auto-request.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "YouTube 自动增强 yt-auto-response"
+      match: "^https?:\\/\\/youtubei\\.googleapis\\.com\\/youtubei\\/v1\\/(navigation\\/resolve_url|browse|next|player|search|reel\\/reel_watch_sequence|guide|account\\/get_setting|offline\\/get_download_action|get_watch|config|log_event)(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/yt-auto-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "YouTube 自动增强 yt-auto-response"
+      match: "^https?:\\/\\/[\\w-]+\\.googlevideo\\.com\\/initplayback(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/yt-auto-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "YouTube 自动增强 yt-auto-response"
+      match: "^https?:\\/\\/(?:(?:www|m)\\.)?youtube\\.com\\/api\\/timedtext\\?(?:.*&)?ytqx_translate=zh-Hans(?:&|$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/yt-auto-response.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "*.googlevideo.com"
+    - "www.youtube.com"
+    - "m.youtube.com"
+    - "s.youtube.com"
+    - "youtubei.googleapis.com"

@@ -1,0 +1,80 @@
+name: "XCamera广告净化合集"
+description: "今日水印专业版3.0.186全局关广告开关、TopOn/百度/快手/CLL广告请求拦截。作者：TG@ZenMoFiShi"
+author: "ZenmoFeiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: xhey-ad-clean.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https?:\\/\\/(?:api|da|tk|adx)\\.anythinktech\\.com\\/"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/api\\.toponadss\\.com\\/"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/mobads(?:-logs)?\\.baidu\\.com\\/"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/mobads-pre-config\\.(?:bj|cdn)\\.bcebos\\.com\\/"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/open\\.e\\.kuaishou\\.(?:com|cn)\\/"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/stage2\\.chelaile\\.net\\.cn\\/sdk"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/ad\\.xhey\\.top\\/next\\/(?:app\\/adx\\/|promote\\/operation\\/appstart\\/adx\\/|ad\\/event\\/track\\/).*"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/39\\.108\\.85\\.131\\/next\\/(?:ios\\/config\\/cache|promote\\/operation\\/config\\/get\\/cache)(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/sdk\\.1rtb\\.net\\/sdk\\/(?:config\\/v2a|req_ad)(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/adx-strategy-api-cn\\.statisticslinks\\.com\\/sdk\\/pl_strategy(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/adx-micro\\.statisticslinks\\.com\\/http_bid(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/da\\.statisticslinks\\.com\\/v1\\/open\\/da(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/tk\\.statisticslinks\\.com\\/v2\\/open\\/a_tk(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/sdkquic\\.e\\.qq\\.com\\/launch(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/als\\.baidu\\.com\\/clog\\/glog(?:\\?.*)?$"
+    location: "http://reject/"
+
+scriptings:
+  - http_response:
+      name: "XCamera广告净化合集 xhey-ad-clean"
+      match: "^https?:\\/\\/abtest-tx-beijing-01\\.saas\\.sensorsdata\\.cn\\/api\\/v2\\/abtest\\/online\\/results\\?project-key=(?:0E6053C30A799D63EFA48959776B2EE2EDC81359|EE39C73914ED208E6EBE24A7333CAF5C3FE2E89D)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xhey-ad-clean/xhey-ad-clean.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "XCamera广告净化合集 xhey-ad-clean"
+      match: "^https?:\\/\\/jt-sdk-ios\\.oss-cn-beijing\\.aliyuncs\\.com\\/iOSConfig\\.txt(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xhey-ad-clean/xhey-ad-clean.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "abtest-tx-beijing-01.saas.sensorsdata.cn"
+    - "api.anythinktech.com"
+    - "da.anythinktech.com"
+    - "tk.anythinktech.com"
+    - "adx.anythinktech.com"
+    - "api.toponadss.com"
+    - "mobads.baidu.com"
+    - "mobads-logs.baidu.com"
+    - "mobads-pre-config.bj.bcebos.com"
+    - "mobads-pre-config.cdn.bcebos.com"
+    - "open.e.kuaishou.com"
+    - "open.e.kuaishou.cn"
+    - "stage2.chelaile.net.cn"
+    - "ad.xhey.top"
+    - "39.108.85.131"
+    - "sdk.1rtb.net"
+    - "adx-strategy-api-cn.statisticslinks.com"
+    - "adx-micro.statisticslinks.com"
+    - "da.statisticslinks.com"
+    - "tk.statisticslinks.com"
+    - "sdkquic.e.qq.com"
+    - "als.baidu.com"
+    - "jt-sdk-ios.oss-cn-beijing.aliyuncs.com"

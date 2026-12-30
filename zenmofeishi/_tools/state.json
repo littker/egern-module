@@ -1,0 +1,1010 @@
+{
+ "upstream": "https://github.com/ZenmoFeiShi/Qx",
+ "commit": "d737ac8c3f3311cdd3d74e3b25aed5ee1ea0da53",
+ "projects": [
+  {
+   "slug": "alittle",
+   "name": "一点点奶茶签到",
+   "sources": [
+    "docs/qx/alittle.snippet",
+    "alittle_sign.js"
+   ],
+   "scripts": [
+    "alittle_sign.js"
+   ],
+   "crons": [
+    "38 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/alittle/alittle.yaml"
+  },
+  {
+   "slug": "baidi",
+   "name": "白帝订奶签到",
+   "sources": [
+    "docs/qx/baidi.snippet",
+    "baidi.js"
+   ],
+   "scripts": [
+    "baidi.js"
+   ],
+   "crons": [
+    "12 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/baidi/baidi.yaml"
+  },
+  {
+   "slug": "bili-view-ad-rewrite",
+   "name": "B站gRPC数据包净化",
+   "sources": [
+    "bili_view_ad_rewrite.snippet"
+   ],
+   "scripts": [
+    "bili_view_ad.js"
+   ],
+   "crons": [],
+   "rules": 5,
+   "scriptings": 5,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bili-view-ad-rewrite/bili-view-ad-rewrite.yaml"
+  },
+  {
+   "slug": "bpzj",
+   "name": "表盘专辑 解锁会员",
+   "sources": [
+    "docs/qx/bpzj.snippet",
+    "BPZJ.js"
+   ],
+   "scripts": [
+    "BPZJ.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/bpzj/bpzj.yaml"
+  },
+  {
+   "slug": "calshot",
+   "name": "CalShot 每日打卡",
+   "sources": [
+    "docs/qx/calshot.snippet",
+    "CalShot.js"
+   ],
+   "scripts": [
+    "CalShot.js"
+   ],
+   "crons": [
+    "1 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/calshot/calshot.yaml"
+  },
+  {
+   "slug": "chenguang",
+   "name": "晨光牛奶签到",
+   "sources": [
+    "docs/qx/chenguang.snippet",
+    "chenguang.js"
+   ],
+   "scripts": [
+    "chenguang.js"
+   ],
+   "crons": [
+    "16 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 6,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/chenguang/chenguang.yaml"
+  },
+  {
+   "slug": "cmcc-ad-clean",
+   "name": "中国移动 App 净化",
+   "sources": [
+    "cmcc-ad-clean.snippet",
+    "cmcc-ad-clean.js"
+   ],
+   "scripts": [
+    "cmcc-ad-clean.js"
+   ],
+   "crons": [],
+   "rules": 6,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/cmcc-ad-clean/cmcc-ad-clean.yaml"
+  },
+  {
+   "slug": "cmcc-sign",
+   "name": "中国移动签到",
+   "sources": [
+    "docs/qx/cmcc-sign.snippet",
+    "cmcc_sign.js"
+   ],
+   "scripts": [
+    "cmcc_sign.js"
+   ],
+   "crons": [
+    "5 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 12,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/cmcc-sign/cmcc-sign.yaml"
+  },
+  {
+   "slug": "cwkj",
+   "name": "畅玩空间",
+   "sources": [
+    "Cwkj.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 2,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/cwkj/cwkj.yaml"
+  },
+  {
+   "slug": "didichuxing",
+   "name": "滴滴出行",
+   "sources": [
+    "Didichuxing.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 40,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/didichuxing/didichuxing.yaml"
+  },
+  {
+   "slug": "guoquan",
+   "name": "锅圈食汇 签到与积分任务",
+   "sources": [
+    "docs/qx/guoquan.snippet",
+    "GQSH.js"
+   ],
+   "scripts": [
+    "GQSH.js"
+   ],
+   "crons": [
+    "20 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/guoquan/guoquan.yaml"
+  },
+  {
+   "slug": "gyrfalcon",
+   "name": "GyrfalconVPN 解锁 VIP 节点",
+   "sources": [
+    "docs/qx/gyrfalcon.snippet",
+    "gyrfalcon_unlock.js"
+   ],
+   "scripts": [
+    "gyrfalcon_unlock.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/gyrfalcon/gyrfalcon.yaml"
+  },
+  {
+   "slug": "helloobike",
+   "name": "哈啰净化",
+   "sources": [
+    "helloobike.snippet"
+   ],
+   "scripts": [
+    "easybike-ad.js"
+   ],
+   "crons": [],
+   "rules": 4,
+   "scriptings": 5,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/helloobike/helloobike.yaml"
+  },
+  {
+   "slug": "hlwxx-remove-ads",
+   "name": "黑料不打烊净化",
+   "sources": [
+    "hlwxx_remove_ads.snippet"
+   ],
+   "scripts": [
+    "hlwxx_remove_ads.js"
+   ],
+   "crons": [],
+   "rules": 13,
+   "scriptings": 3,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/hlwxx-remove-ads/hlwxx-remove-ads.yaml"
+  },
+  {
+   "slug": "hlyl",
+   "name": "活力伊利签到",
+   "sources": [
+    "docs/qx/hlyl.snippet",
+    "hlyl.js"
+   ],
+   "scripts": [
+    "hlyl.js"
+   ],
+   "crons": [
+    "23 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/hlyl/hlyl.yaml"
+  },
+  {
+   "slug": "hongze",
+   "name": "洪泽论坛 签到（多账号）",
+   "sources": [
+    "docs/qx/hongze.snippet",
+    "hongze.js"
+   ],
+   "scripts": [
+    "hongze.js"
+   ],
+   "crons": [
+    "8 1 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/hongze/hongze.yaml"
+  },
+  {
+   "slug": "hp",
+   "name": "虎扑净化",
+   "sources": [
+    "HP.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 11,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/hp/hp.yaml"
+  },
+  {
+   "slug": "keep",
+   "name": "Keep净化",
+   "sources": [
+    "Keep.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 11,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/keep/keep.yaml"
+  },
+  {
+   "slug": "kuan",
+   "name": "酷安全面净化",
+   "sources": [
+    "KuAn.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 6,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/kuan/kuan.yaml"
+  },
+  {
+   "slug": "laichong",
+   "name": "莱充 签到与视频任务",
+   "sources": [
+    "docs/qx/laichong.snippet",
+    "LaiChong.js"
+   ],
+   "scripts": [
+    "LaiChong.js"
+   ],
+   "crons": [
+    "45 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/laichong/laichong.yaml"
+  },
+  {
+   "slug": "laoniangjiu",
+   "name": "老娘舅中式快餐 签到与积分商城",
+   "sources": [
+    "docs/qx/laoniangjiu.snippet",
+    "laoniangjiu.js"
+   ],
+   "scripts": [
+    "laoniangjiu.js"
+   ],
+   "crons": [
+    "10 0,2,4,6,8,10,12,14,16,18,20,22 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/laoniangjiu/laoniangjiu.yaml"
+  },
+  {
+   "slug": "lbx",
+   "name": "老百姓大药房 签到",
+   "sources": [
+    "docs/qx/lbx.snippet",
+    "LKXDYF.js"
+   ],
+   "scripts": [
+    "LKXDYF.js"
+   ],
+   "crons": [
+    "1 0 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/lbx/lbx.yaml"
+  },
+  {
+   "slug": "mgtv-vip",
+   "name": "芒果tv解锁会员",
+   "sources": [
+    "mgtv_vip.snippet"
+   ],
+   "scripts": [
+    "mgtv_vip.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 1,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/mgtv-vip/mgtv-vip.yaml"
+  },
+  {
+   "slug": "midea",
+   "name": "美的服务签到",
+   "sources": [
+    "docs/qx/midea.snippet",
+    "midea.js"
+   ],
+   "scripts": [
+    "midea.js"
+   ],
+   "crons": [
+    "10 9 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 6,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/midea/midea.yaml"
+  },
+  {
+   "slug": "migu-vip-share",
+   "name": "咪咕视频解锁会员",
+   "sources": [
+    "migu_vip_share.snippet"
+   ],
+   "scripts": [
+    "migu_vip.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/migu-vip-share/migu-vip-share.yaml"
+  },
+  {
+   "slug": "mixc",
+   "name": "一点万象 签到",
+   "sources": [
+    "docs/qx/mixc.snippet",
+    "mixc_signin.js"
+   ],
+   "scripts": [
+    "mixc_signin.js"
+   ],
+   "crons": [
+    "1 0 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/mixc/mixc.yaml"
+  },
+  {
+   "slug": "mlnb",
+   "name": "茉莉奶白",
+   "sources": [
+    "docs/qx/mlnb.snippet",
+    "mlnb.js"
+   ],
+   "scripts": [
+    "mlnb.js"
+   ],
+   "crons": [
+    "25 8,12,20 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/mlnb/mlnb.yaml"
+  },
+  {
+   "slug": "mt",
+   "name": "美团App 12.67.403",
+   "sources": [
+    "MT.snippet"
+   ],
+   "scripts": [
+    "MT.js"
+   ],
+   "crons": [],
+   "rules": 48,
+   "scriptings": 8,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/mt/mt.yaml"
+  },
+  {
+   "slug": "mtb",
+   "name": "磨题帮 解锁会员",
+   "sources": [
+    "docs/qx/mtb.snippet",
+    "MTB.js"
+   ],
+   "scripts": [
+    "MTB.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/mtb/mtb.yaml"
+  },
+  {
+   "slug": "ncxs",
+   "name": "奶茶先生",
+   "sources": [
+    "docs/qx/ncxs.snippet",
+    "ncxs.js"
+   ],
+   "scripts": [
+    "ncxs.js"
+   ],
+   "crons": [
+    "35 7 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/ncxs/ncxs.yaml"
+  },
+  {
+   "slug": "nio",
+   "name": "蔚来 签到与惊喜商城",
+   "sources": [
+    "docs/qx/nio.snippet",
+    "NIO.js"
+   ],
+   "scripts": [
+    "NIO.js"
+   ],
+   "crons": [
+    "40 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/nio/nio.yaml"
+  },
+  {
+   "slug": "nodeseek",
+   "name": "NS论坛 签到",
+   "sources": [
+    "docs/qx/nodeseek.snippet",
+    "Nodeseek_NsCheckin.js"
+   ],
+   "scripts": [
+    "Nodeseek_NsCheckin.js"
+   ],
+   "crons": [
+    "1 0 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/nodeseek/nodeseek.yaml"
+  },
+  {
+   "slug": "pdddk",
+   "name": "拼多多打卡（自动获取 CK）",
+   "sources": [
+    "docs/qx/pdddk.snippet",
+    "pdddk.js"
+   ],
+   "scripts": [
+    "pdddk.js"
+   ],
+   "crons": [
+    "18 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 6,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/pdddk/pdddk.yaml"
+  },
+  {
+   "slug": "pinduoduo",
+   "name": "拼多多净化底栏与弹窗",
+   "sources": [
+    "Pinduoduo.snippet"
+   ],
+   "scripts": [
+    "Pinduoduo.js"
+   ],
+   "crons": [],
+   "rules": 18,
+   "scriptings": 3,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/pinduoduo/pinduoduo.yaml"
+  },
+  {
+   "slug": "pingme",
+   "name": "PingMe 签到+视频奖励",
+   "sources": [
+    "docs/qx/pingme.snippet",
+    "pingme.js"
+   ],
+   "scripts": [
+    "pingme.js"
+   ],
+   "crons": [
+    "25 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/pingme/pingme.yaml"
+  },
+  {
+   "slug": "qqmusic",
+   "name": "QQ音乐 签到与金币领奖",
+   "sources": [
+    "docs/qx/qqmusic.snippet",
+    "qqmusic.js"
+   ],
+   "scripts": [
+    "qqmusic.js"
+   ],
+   "crons": [
+    "0,5,10,15,20,25,30,35,40,45,50,55 * * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/qqmusic/qqmusic.yaml"
+  },
+  {
+   "slug": "sf",
+   "name": "顺丰app净化",
+   "sources": [
+    "SF.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 4,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/sf/sf.yaml"
+  },
+  {
+   "slug": "smzdm",
+   "name": "什么值得买净化",
+   "sources": [
+    "Smzdm.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 13,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/smzdm/smzdm.yaml"
+  },
+  {
+   "slug": "soul",
+   "name": "Soul净化",
+   "sources": [
+    "Soul.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 18,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/soul/soul.yaml"
+  },
+  {
+   "slug": "suileyoo",
+   "name": "随乐游 签到",
+   "sources": [
+    "docs/qx/suileyoo.snippet",
+    "SLY.js"
+   ],
+   "scripts": [
+    "SLY.js"
+   ],
+   "crons": [
+    "1 0 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/suileyoo/suileyoo.yaml"
+  },
+  {
+   "slug": "t3",
+   "name": "T3出行",
+   "sources": [
+    "T3.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 16,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/t3/t3.yaml"
+  },
+  {
+   "slug": "t3cx",
+   "name": "T3打车 签到与福气任务",
+   "sources": [
+    "docs/qx/t3cx.snippet",
+    "t3.js"
+   ],
+   "scripts": [
+    "t3.js"
+   ],
+   "crons": [
+    "18 9 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/t3cx/t3cx.yaml"
+  },
+  {
+   "slug": "taskhotbilivideo",
+   "name": "bilibili星榜全网热播",
+   "sources": [
+    "TaskHotBiliVideo.js"
+   ],
+   "scripts": [
+    "TaskHotBiliVideo.js"
+   ],
+   "crons": [
+    "0 18 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/taskhotbilivideo/taskhotbilivideo.yaml"
+  },
+  {
+   "slug": "tb",
+   "name": "贴吧净化",
+   "sources": [
+    "TB.snippet"
+   ],
+   "scripts": [
+    "tieba-json.js",
+    "tieba-proto.js"
+   ],
+   "crons": [],
+   "rules": 9,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tb/tb.yaml"
+  },
+  {
+   "slug": "teld",
+   "name": "特来电签到",
+   "sources": [
+    "docs/qx/teld.snippet",
+    "teld.js"
+   ],
+   "scripts": [
+    "teld.js"
+   ],
+   "crons": [
+    "25 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/teld/teld.yaml"
+  },
+  {
+   "slug": "th",
+   "name": "途虎养车净化",
+   "sources": [
+    "TH.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 7,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/th/th.yaml"
+  },
+  {
+   "slug": "tilingsales-ad-remove",
+   "name": "瓜子影视净化",
+   "sources": [
+    "TilingSales_ad_remove.snippet"
+   ],
+   "scripts": [
+    "TilingSales_getNav.js"
+   ],
+   "crons": [],
+   "rules": 17,
+   "scriptings": 6,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tilingsales-ad-remove/tilingsales-ad-remove.yaml"
+  },
+  {
+   "slug": "txsports-ad-clean",
+   "name": "腾讯体育净化",
+   "sources": [
+    "txsports-ad-clean.snippet"
+   ],
+   "scripts": [
+    "txsports-ad-clean.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 8,
+   "dropped": [
+    "url-and-header 的请求头条件未映射，仅按 URL 匹配: ^https:\\/\\/config\\.ab\\.qq\\.com\\/tab\\/GetTabRemoteConfig(?:\\?.*)?$ (?i)\\r\\nUser-Agent:\\s*QQSportsV3\\/"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.yaml"
+  },
+  {
+   "slug": "txvideoad",
+   "name": "腾讯视频净化",
+   "sources": [
+    "TxvideoAD.snippet"
+   ],
+   "scripts": [
+    "Txvideoad.js"
+   ],
+   "crons": [],
+   "rules": 2,
+   "scriptings": 5,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txvideoad/txvideoad.yaml"
+  },
+  {
+   "slug": "wb",
+   "name": "微博净化Qx版",
+   "sources": [
+    "WB.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 30,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wb/wb.yaml"
+  },
+  {
+   "slug": "weigang",
+   "name": "卫岗牛奶签到",
+   "sources": [
+    "docs/qx/weigang.snippet",
+    "weigang.js"
+   ],
+   "scripts": [
+    "weigang.js"
+   ],
+   "crons": [
+    "12 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 6,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/weigang/weigang.yaml"
+  },
+  {
+   "slug": "wetalk",
+   "name": "WeTalk 签到与视频奖励",
+   "sources": [
+    "docs/qx/wetalk.snippet",
+    "wetalk.js"
+   ],
+   "scripts": [
+    "wetalk.js"
+   ],
+   "crons": [
+    "55 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wetalk/wetalk.yaml"
+  },
+  {
+   "slug": "wxnwhchd",
+   "name": "皖小能/芜湖充换电 签到",
+   "sources": [
+    "docs/qx/wxnwhchd.snippet",
+    "wxnwhchd.js"
+   ],
+   "scripts": [
+    "wxnwhchd.js"
+   ],
+   "crons": [
+    "35 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxnwhchd/wxnwhchd.yaml"
+  },
+  {
+   "slug": "wxpuredominion",
+   "name": "微信小程序净化合集",
+   "sources": [
+    "WxPureDominion.snippet"
+   ],
+   "scripts": [
+    "MeiTuanNoAd.js"
+   ],
+   "crons": [],
+   "rules": 32,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wxpuredominion/wxpuredominion.yaml"
+  },
+  {
+   "slug": "wytc",
+   "name": "芜优停车 签到与积分任务",
+   "sources": [
+    "docs/qx/wytc.snippet",
+    "wytc.js"
+   ],
+   "scripts": [
+    "wytc.js"
+   ],
+   "crons": [
+    "5 9 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/wytc/wytc.yaml"
+  },
+  {
+   "slug": "xclean",
+   "name": "XClean",
+   "sources": [
+    "XClean.snippet"
+   ],
+   "scripts": [
+    "XClean.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 3,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xclean/xclean.yaml"
+  },
+  {
+   "slug": "xhey-ad-clean",
+   "name": "XCamera广告净化合集",
+   "sources": [
+    "xhey-ad-clean.snippet"
+   ],
+   "scripts": [
+    "xhey-ad-clean.js"
+   ],
+   "crons": [],
+   "rules": 15,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xhey-ad-clean/xhey-ad-clean.yaml"
+  },
+  {
+   "slug": "xterm256",
+   "name": "xTerm256 解锁",
+   "sources": [
+    "xTerm256.snippet"
+   ],
+   "scripts": [],
+   "crons": [],
+   "rules": 1,
+   "scriptings": 0,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xterm256/xterm256.yaml"
+  },
+  {
+   "slug": "xxcd",
+   "name": "星星充电 签到与任务",
+   "sources": [
+    "docs/qx/xxcd.snippet",
+    "XXCD.js"
+   ],
+   "scripts": [
+    "XXCD.js"
+   ],
+   "crons": [
+    "50 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 2,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xxcd/xxcd.yaml"
+  },
+  {
+   "slug": "xzimu-unlock",
+   "name": "X字幕 (xzimu) 无限翻译次数",
+   "sources": [
+    "xzimu-unlock.snippet"
+   ],
+   "scripts": [
+    "xzimu-unlock.js"
+   ],
+   "crons": [],
+   "rules": 0,
+   "scriptings": 4,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xzimu-unlock/xzimu-unlock.yaml"
+  },
+  {
+   "slug": "ymxk",
+   "name": "悦马星空 签到",
+   "sources": [
+    "docs/qx/ymxk.snippet",
+    "ymxk.js"
+   ],
+   "scripts": [
+    "ymxk.js"
+   ],
+   "crons": [
+    "30 8 * * *"
+   ],
+   "rules": 0,
+   "scriptings": 8,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/ymxk/ymxk.yaml"
+  },
+  {
+   "slug": "youtube",
+   "name": "YouTube 自动增强",
+   "sources": [
+    "Youtube.snippet"
+   ],
+   "scripts": [
+    "yt-auto-header.js",
+    "yt-auto-request.js",
+    "yt-auto-response.js"
+   ],
+   "crons": [],
+   "rules": 6,
+   "scriptings": 7,
+   "dropped": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/youtube/youtube.yaml"
+  }
+ ]
+}

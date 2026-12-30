@@ -1,0 +1,19 @@
+name: "芒果tv解锁会员"
+description: "芒果tv解锁会员（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: mgtv_vip.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_request:
+      name: "芒果tv解锁会员 mgtv_vip"
+      match: "^https?:\\/\\/mobile-stream\\.api\\.mgtv\\.com\\/v1\\/video\\/source"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/mgtv-vip/mgtv_vip.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "mobile-stream.api.mgtv.com"

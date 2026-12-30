@@ -1,0 +1,89 @@
+name: "拼多多净化底栏与弹窗"
+description: "拼多多净化底栏与弹窗（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: Pinduoduo.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+rules:
+  - domain:
+      match: "titan.pinduoduo.com"
+      policy: REJECT
+  - domain:
+      match: "titan-mt.pinduoduo.com"
+      policy: REJECT
+  - ip_cidr:
+      match: "81.69.105.47/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "81.69.104.17/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "81.69.104.33/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "81.69.204.21/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "81.69.105.56/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "81.69.116.33/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "49.235.102.145/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "49.235.102.190/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "49.235.102.235/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "111.231.130.223/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "212.129.232.162/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "111.231.95.17/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "183.194.214.14/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "183.194.214.20/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "183.194.214.21/32"
+      policy: REJECT
+  - ip_cidr:
+      match: "117.185.244.145/32"
+      policy: REJECT
+
+scriptings:
+  - http_response:
+      name: "拼多多净化底栏与弹窗 Pinduoduo"
+      match: "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/alexa\\/homepage\\/hub(\\/refresh)?\\?"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/pinduoduo/Pinduoduo.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "拼多多净化底栏与弹窗 Pinduoduo"
+      match: "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/(aquarius|flow)\\/hungary\\/(window\\/)?global\\/"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/pinduoduo/Pinduoduo.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "拼多多净化底栏与弹窗 Pinduoduo"
+      match: "^https:\\/\\/api\\.pinduoduo\\.com\\/api\\/growth\\/nagato\\/app\\/index\\/gather"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/pinduoduo/Pinduoduo.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "api.pinduoduo.com"

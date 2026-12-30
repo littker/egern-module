@@ -1,0 +1,19 @@
+name: "GyrfalconVPN 解锁 VIP 节点"
+description: "GyrfalconVPN 解锁 VIP 节点（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: docs/qx/gyrfalcon.snippet, gyrfalcon_unlock.js
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_response:
+      name: "GyrfalconVPN 解锁 VIP 节点 gyrfalcon_unlock"
+      match: "^https://www\\.hillnohouse\\.com/freev/free_city"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/gyrfalcon/gyrfalcon_unlock.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "www.hillnohouse.com"

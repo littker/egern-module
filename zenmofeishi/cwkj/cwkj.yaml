@@ -1,0 +1,18 @@
+name: "畅玩空间"
+description: "畅玩空间（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: Cwkj.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+body_rewrites:
+  - response_jq:
+      match: "^https:\\/\\/play\\.wo1wan\\.com\\/nextgame\\/igwuser\\/userinfo"
+      filter: ".info.LevelInfo.Level = 999 | .info.LevelInfo.VipLevel = 8 | .info.LevelInfo.Svip = 8 | .info.LevelInfo.VipExpires = \"2099-01-01T00:00:00Z\" | .info.LevelInfo.SVipExpires = \"2099-01-01T00:00:00Z\""
+  - response_jq:
+      match: "^https:\\/\\/play\\.wo1wan\\.com\\/nextgame\\/igwuser\\/useropeninfo"
+      filter: ".data.LevelInfo.Level = 999 | .data.LevelInfo.VipLevel = 8 | .data.LevelInfo.Svip = 8 | .data.LevelInfo.VipExpires = \"2099-01-01T00:00:00Z\" | .data.LevelInfo.SVipExpires = \"2099-01-01T00:00:00Z\""
+
+mitm:
+  hostnames:
+    - "play.wo1wan.com"

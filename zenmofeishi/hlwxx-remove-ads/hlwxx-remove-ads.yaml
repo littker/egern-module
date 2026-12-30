@@ -1,0 +1,97 @@
+name: "黑料不打烊净化"
+description: "heiliao.com 2026-12 改版适配：关闭 SSP 广告层与广告 SDK，清空 PGX 信息流/详情页/悬浮轮播广告，关闭底部弹窗与首页广告弹窗，隐藏「添加到主屏幕」横幅，清空播放器前后贴与暂停广告，关闭双旦悬浮/弹窗，去除底部FAQ与官方入口文案及文章页官网入口推荐块，屏蔽统计与广告埋点"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: hlwxx_remove_ads.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https?:\\/\\/(?:www\\.)?97baoliao\\.com\\/storage\\/static\\/popup-feed\\.json(?:\\?.*)?$"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/(?:www\\.)?97baoliao\\.com\\/usr\\/plugins\\/AiSuite\\/assets\\/js\\/adfloat\\.js(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/(?:www\\.)?97baoliao\\.com\\/usr\\/themes\\/Mirages\\/js\\/7\\.10\\.0\\/bottom_ad_poll\\.js(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/api-ad\\d+\\.adsdk\\d+\\.cc"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/api-dc2?-prod-\\d+\\.cyou\\/api\\/eventTracking"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/stats\\.kwvprfcr\\.xyz"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/mc\\.yandex\\.ru"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/api1\\.cghhqca\\.cc\\/api\\/eventTracking"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/api\\.shuifeng\\.cc\\/api\\/eventTracking"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/ads\\.zyudkkup\\.com\\/api\\/eventTracking"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/static\\.cloudflareinsights\\.com\\/beacon"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/(?:www\\.)?googletagmanager\\.com\\/(?:gtag\\/js|gtm\\.js)(?:\\?.*)?$"
+    location: "http://reject/"
+  - match: "^https?:\\/\\/(?:www\\.)?google-analytics\\.com\\/"
+    location: "http://reject/"
+
+header_rewrites:
+  - replace:
+      match: "^https?:\\/\\/(?:www\\.)?(?:heiliao|hlwxx|hlwj\\d*|hlcx\\d*)\\.com\\/(?:api\\/ssp\\/config|api\\/shuangdan\\/config|html\\/pgx-feed\\.json|html\\/popup-feed\\.json|index\\/popup_gate)(?:\\?.*)?$"
+      name: "Accept-Encoding"
+      value: "identity"
+      type: request
+  - replace:
+      match: "^https?:\\/\\/(?:www\\.)?(?:heiliao|hlwxx|hlwj\\d*|hlcx\\d*)\\.com\\/(?!static\\/|favicon|api\\/|index\\/|uploads\\/|html\\/pgx-feed|html\\/popup-feed)"
+      name: "Accept-Encoding"
+      value: "identity"
+      type: request
+  - replace:
+      match: "^https?:\\/\\/(?:www\\.)?97baoliao\\.com\\/(?!usr\\/|storage\\/|api\\/|favicon\\.ico)"
+      name: "Accept-Encoding"
+      value: "identity"
+      type: request
+
+scriptings:
+  - http_response:
+      name: "黑料不打烊净化 hlwxx_remove_ads"
+      match: "^https?:\\/\\/(?:www\\.)?(?:heiliao|hlwxx|hlwj\\d*|hlcx\\d*)\\.com\\/(?:api\\/ssp\\/config|api\\/shuangdan\\/config|html\\/pgx-feed\\.json|html\\/popup-feed\\.json|index\\/popup_gate)(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/hlwxx-remove-ads/hlwxx_remove_ads.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "黑料不打烊净化 hlwxx_remove_ads"
+      match: "^https?:\\/\\/(?:www\\.)?(?:heiliao|hlwxx|hlwj\\d*|hlcx\\d*)\\.com\\/(?!static\\/|favicon|api\\/|index\\/|uploads\\/|html\\/pgx-feed|html\\/popup-feed)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/hlwxx-remove-ads/hlwxx_remove_ads.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "黑料不打烊净化 hlwxx_remove_ads"
+      match: "^https?:\\/\\/(?:www\\.)?97baoliao\\.com\\/(?!usr\\/|storage\\/|api\\/|favicon\\.ico)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/hlwxx-remove-ads/hlwxx_remove_ads.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "*heiliao*"
+    - "*hlwxx*"
+    - "*hlwj*"
+    - "*hlcx*"
+    - "*97baoliao*"
+    - "*.adsdk2.cc"
+    - "*.adsdk3.cc"
+    - "*.adsdk4.cc"
+    - "api-dc-prod-001.cyou"
+    - "api-dc-prod-002.cyou"
+    - "api-dc2-prod-01.cyou"
+    - "api-dc2-prod-02.cyou"
+    - "stats.kwvprfcr.xyz"
+    - "mc.yandex.ru"
+    - "api1.cghhqca.cc"
+    - "api.shuifeng.cc"
+    - "ads.zyudkkup.com"
+    - "static.cloudflareinsights.com"
+    - "*.googletagmanager.com"
+    - "*.google-analytics.com"

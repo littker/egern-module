@@ -1,0 +1,80 @@
+name: "腾讯体育净化"
+description: "去除开屏广告、优化我的页面、去除底部会员tap、优化首页展示、去除搜索热词"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: txsports-ad-clean.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+# dropped: url-and-header 的请求头条件未映射，仅按 URL 匹配: ^https:\/\/config\.ab\.qq\.com\/tab\/GetTabRemoteConfig(?:\?.*)?$ (?i)\r\nUser-Agent:\s*QQSportsV3\/
+
+scriptings:
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/config\\.ab\\.qq\\.com\\/tab\\/GetTabRemoteConfig(?:\\?.*)?$ (?i)\\r\\nUser-Agent:\\s*QQSportsV3\\/"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/k\\.ssp\\.qq\\.com\\/getsdkconfig(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/app\\.sports\\.qq\\.com\\/init\\/config(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/app\\.sports\\.qq\\.com\\/user\\/homePageV2(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/app\\.sports\\.qq\\.com\\/m\\/match\\/liveSum(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/app\\.sports\\.qq\\.com\\/match\\/multiUpdate(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/app\\.sports\\.qq\\.com\\/feeds\\/(?:home|list)(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "腾讯体育净化 txsports-ad-clean"
+      match: "^https:\\/\\/sports\\.ssp\\.qq\\.com\\/app(?:\\?.*)?$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/txsports-ad-clean/txsports-ad-clean.js
+      body_required: true
+      binary_body: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "config.ab.qq.com"
+    - "k.ssp.qq.com"
+    - "app.sports.qq.com"
+    - "sports.ssp.qq.com"

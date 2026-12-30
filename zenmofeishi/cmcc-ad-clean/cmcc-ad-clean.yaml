@@ -1,0 +1,34 @@
+name: "中国移动 App 净化"
+description: "去除开屏广告、首页弹窗与悬浮广告、推荐区块，精简底部导航与我的页，清除红点角标、推送、Toast 与搜索热词"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: cmcc-ad-clean.snippet, cmcc-ad-clean.js
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https:\\/\\/res\\.app\\.coc\\.10086\\.cn\\/zmfs\\/blank\\.png"
+    location: "http://reject-img/"
+  - match: "^https:\\/\\/res\\.app\\.coc\\.10086\\.cn\\/zmfs\\/blank\\.html"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/init\\/startInit"
+    location: "http://reject/"
+  - match: "^https:\\/\\/res\\.app\\.coc\\.10086\\.cn\\/zmfs\\/blank\\.png"
+    location: "http://reject-img/"
+  - match: "^https:\\/\\/res\\.app\\.coc\\.10086\\.cn\\/zmfs\\/blank\\.html"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/DN\\/init\\/startInit"
+    location: "http://reject/"
+
+scriptings:
+  - http_response:
+      name: "中国移动 App 净化 cmcc-ad-clean"
+      match: "^https:\\/\\/client\\.app\\.coc\\.10086\\.cn\\/biz-orange\\/(DN\\/init\\/getNavigation|DN\\/bottomNavigationService\\/getNavigationInfo|DN\\/homePage\\/getTopAreaList|DN\\/multipleInterfaces\\/aggregationData|DN\\/myPageNew\\/getMyPageNew|DN\\/mypage\\/getMyPageWaterFall|SHS\\/codeTable\\/getHomeCodeTableList|SHS\\/codeTable\\/getPointConfiqUration|DH\\/toast\\/august\\/getToast|DH\\/message_query\\/index\\/getLatestPushMsg|DH\\/msg\\/ph\\/unReadTotal|DN\\/searchWord\\/getSearchWordInfo)(\\?|$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/cmcc-ad-clean/cmcc-ad-clean.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "client.app.coc.10086.cn"
+    - "res.app.coc.10086.cn"

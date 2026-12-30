@@ -1,0 +1,66 @@
+name: "哈啰净化"
+description: "净化弹窗、首页推荐流、借钱入口与会员领券横条，隐藏我的页推广宫格、推荐、奖励金、接单券提醒及钱包金融整排，去除车主接单列表会员推广卡片。"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: helloobike.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https?:\\/\\/api-htp\\.beizi\\.biz\\/mb\\/sdk0\\/json(?:\\?|$)"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/adservice\\.sigmob\\.cn\\/(?:hb\\/v2\\/ad|ad\\/v4)(?:\\?|$)"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/tm\\.sigmob\\.cn\\/(?:waterfall\\/v1|strategy\\/v6)(?:\\?|$)"
+    location: "http://reject-200/"
+  - match: "^https?:\\/\\/(?:mi|v2mi)\\.gdt\\.qq\\.com\\/(?:gdt_mview\\.fcg|server_bidding2)(?:\\?|$)"
+    location: "http://reject-200/"
+
+scriptings:
+  - http_request:
+      name: "哈啰净化 easybike-ad"
+      match: "^https:\\/\\/resource\\.51downapp\\.cn\\/f414fbc17c411b4e986ba8891c738a49\\.json\\?(?:[^#]*&)?md5=e5230c919f7e3f3af3256161fbfaa0e2&(?:[^#]*&)?hbe_qx_ui=1\\.3$"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/helloobike/easybike-ad.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "哈啰净化 easybike-ad"
+      match: "^https:\\/\\/api\\.hellobike\\.com(?::443)?\\/secretkey(?:\\?|$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/helloobike/easybike-ad.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_request:
+      name: "哈啰净化 easybike-ad"
+      match: "^https?:\\/\\/(?:api|marketingapi|entertainment)\\.hellobike\\.com(?::\\d+)?\\/api(?:\\?|$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/helloobike/easybike-ad.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "哈啰净化 easybike-ad"
+      match: "^https?:\\/\\/(?:api|marketingapi|entertainment)\\.hellobike\\.com(?::\\d+)?\\/api(?:\\?|$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/helloobike/easybike-ad.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "哈啰净化 easybike-ad"
+      match: "^https:\\/\\/taxiapi\\.hellobike\\.com(?::443)?\\/api(?:\\?|$)"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/helloobike/easybike-ad.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "api.hellobike.com"
+    - "taxiapi.hellobike.com"
+    - "marketingapi.hellobike.com"
+    - "entertainment.hellobike.com"
+    - "api-htp.beizi.biz"
+    - "adservice.sigmob.cn"
+    - "tm.sigmob.cn"
+    - "mi.gdt.qq.com"
+    - "v2mi.gdt.qq.com"
+    - "resource.51downapp.cn"

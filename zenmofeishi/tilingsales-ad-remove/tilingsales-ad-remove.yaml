@@ -1,0 +1,102 @@
+name: "瓜子影视净化"
+description: "瓜子影视净化（由 ZenmoFeiShi/Qx 转换）"
+author: "怎么肥事"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: TilingSales_ad_remove.snippet
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+url_rewrites:
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/splashInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/noticeInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/IndexList\\/homeFloatAd"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/activityInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/skitAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/countPopTotal"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/barsUserAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/ad\\/config"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/vajraInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/bannerInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/bardCacheAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/barsIndexAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/comicAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/liveEventAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/novelAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/sportAdInfo"
+    location: "http://reject-dict/"
+  - match: "^https?:\\/\\/[\\w.-]+\\/App\\/Resource\\/CommentAd\\/show"
+    location: "http://reject-dict/"
+
+scriptings:
+  - http_response:
+      name: "瓜子影视净化 TilingSales_getNav"
+      match: "^https?:\\/\\/[\\w.-]+\\/App\\/Resource\\/Config\\/getNav"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tilingsales-ad-remove/TilingSales_getNav.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "瓜子影视净化 TilingSales_getNav"
+      match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/barsPlayAdInfo"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tilingsales-ad-remove/TilingSales_getNav.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "瓜子影视净化 TilingSales_getNav"
+      match: "^https?:\\/\\/[\\w.-]+\\/App\\/Ad\\/playAdInfo"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tilingsales-ad-remove/TilingSales_getNav.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "瓜子影视净化 TilingSales_getNav"
+      match: "^https?:\\/\\/[\\w.-]+\\/App\\/IndexPlay\\/vodAdvertisement"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tilingsales-ad-remove/TilingSales_getNav.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "瓜子影视净化 TilingSales_getNav"
+      match: "^https?:\\/\\/[\\w.-]+\\/App\\/Resource\\/Vod\\/showOne"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tilingsales-ad-remove/TilingSales_getNav.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - http_response:
+      name: "瓜子影视净化 TilingSales_getNav"
+      match: "^https?:\\/\\/[\\w.-]+\\/App\\/Resource\\/Vod\\/vurlDetail"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/tilingsales-ad-remove/TilingSales_getNav.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+
+mitm:
+  hostnames:
+    - "api.mxtxqe.com"
+    - "api.sef5w7.com"
+    - "sdapi.u4gdp3.com"
+    - "sdapi.4zu76s.com"
+    - "sdapi.re3k7n.com"
+    - "api.xqe4cxu.com"
+    - "api.syq8gvw.com"
+    - "api.zjypp7x.com"
+    - "apinew.n3yje.icu"
+    - "apinew.8hpt2duq.com"
+    - "apinew.fzmfbdmg.com"
+    - "api.7gmsut2m.com"
+    - "api.gq89em.com"

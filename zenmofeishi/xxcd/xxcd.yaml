@@ -1,0 +1,29 @@
+name: "星星充电 签到与任务"
+description: "星星充电 签到与任务（由 ZenmoFeiShi/Qx 转换）；首次使用先打开对应 App/小程序抓取登录态，之后按定时任务自动运行"
+author: "TG@ZenMoFiShi"
+homepage: https://github.com/ZenmoFeiShi/Qx
+# converted from ZenmoFeiShi/Qx@d737ac8: docs/qx/xxcd.snippet, XXCD.js
+# 由 zenmofeishi/_tools/convert.py 自动生成，勿手改；每周同步上游
+
+scriptings:
+  - http_request:
+      name: "星星充电 签到与任务 XXCD"
+      match: "^https:\\/\\/gateway\\.(sccncdn\\.com|starcharge\\.com)\\/apph5\\/.*"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xxcd/XXCD.js
+      body_required: true
+      max_size: 0
+      timeout: 30
+  - schedule:
+      name: "星星充电签到与任务"
+      cron: "50 8 * * *"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xxcd/XXCD.js
+      timeout: 300
+  - generic:
+      name: "星星充电签到与任务-手动执行"
+      script_url: https://raw.githubusercontent.com/littker/egern-module/main/zenmofeishi/xxcd/XXCD.js
+      timeout: 300
+
+mitm:
+  hostnames:
+    - "gateway.starcharge.com"
+    - "gateway.sccncdn.com"
