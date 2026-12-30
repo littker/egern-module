@@ -1,0 +1,425 @@
+{
+ "catalog": "https://raw.githubusercontent.com/xingjiu29/XinG9/main/data/plugins.json",
+ "generatedAt": "2026-12-28T16:04:11Z",
+ "count": 35,
+ "plugins": [
+  {
+   "slug": "1688",
+   "name": "阿里巴巴去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、弹窗广告、首页与搜索P4P推广广告、大促横幅广告、埋点上报以及消息/采购车/商详看了又看/订单/我的页全部底部推荐瀑布流 支持自定义首页顶栏与分类频道、新人专享卡片、信息流你可能喜欢的、搜索框热词/发现/热搜榜、我的页限时福利及找工厂/工业品顶部卡片",
+   "updatedAt": "2026-12-24T15:59:14+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/1688/main/1688.sgmodule",
+   "scripts": [
+    "1688.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/1688/1688.sgmodule"
+  },
+  {
+   "slug": "chagee",
+   "name": "霸王茶姬去广告",
+   "author": "杏九",
+   "desc": "适配霸王茶姬微信/支付宝小程序、CHAGEE HK 及 CHAGEE 移除开屏广告、弹窗广告、悬浮挂件、首页轮播与活动横幅、点单页横幅、我的页腰部横幅及数据埋点 (不推荐大陆APP使用本插件）",
+   "updatedAt": "2026-12-28T09:22:40+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.sgmodule",
+   "scripts": [
+    "CHAGEE.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/chagee/chagee.sgmodule"
+  },
+  {
+   "slug": "baidumap",
+   "name": "百度地图去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、首页横幅广告、底栏「出行问想想」、底栏「打车」、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 15 个独立开关 关闭即可恢复",
+   "updatedAt": "2026-12-26T14:17:10+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule",
+   "scripts": [
+    "BaiduMap.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/baidumap/baidumap.sgmodule"
+  },
+  {
+   "slug": "pizzahut",
+   "name": "必胜客去广告",
+   "author": "杏九",
+   "desc": "移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页",
+   "updatedAt": "2026-12-23T14:53:55+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule",
+   "scripts": [
+    "PizzaHut.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/pizzahut/pizzahut.sgmodule"
+  },
+  {
+   "slug": "cainiao",
+   "name": "菜鸟去广告",
+   "author": "杏九",
+   "desc": "已同步适配微信/支付宝小程序（菜鸟、菜鸟裹裹寄件、菜鸟集运、菜鸟驿站）；移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广",
+   "updatedAt": "2026-12-25T11:54:53+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.sgmodule",
+   "scripts": [
+    "Cainiao.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/cainiao/cainiao.sgmodule"
+  },
+  {
+   "slug": "damai",
+   "name": "大麦去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、弹窗广告、更新提示、精简首页、精简影院·场馆页、精简我的页、精简搜索页，支持自定义首页",
+   "updatedAt": "2026-12-12T10:03:59+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin",
+   "scripts": [
+    "Damai.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/damai/damai.sgmodule"
+  },
+  {
+   "slug": "rt-mart",
+   "name": "大润发优鲜去广告",
+   "author": "杏九",
+   "desc": "移除弹窗广告 移除首页悬浮球/底部横条/低价风暴/爆款限时抢/发哥厨房等营销楼层、首页瀑布流广告插卡、全部搜索框轮播词/搜索发现/榜单/大家都在搜/结果页广告与热卖榜插卡、全部分类页顶部推广横幅、会员中心横幅与固定广告位、我的页营销图标/气泡/底部推荐瀑布流；支持自定义首页新人专享、我的页顶部省钱卡与大润发电子购物卡",
+   "updatedAt": "2026-12-25T12:45:52+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/RT-MART/main/RT-MART.sgmodule",
+   "scripts": [
+    "RT-MART.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/rt-mart/rt-mart.sgmodule"
+  },
+  {
+   "slug": "dianping",
+   "name": "大众点评去广告",
+   "author": "SummerSun",
+   "desc": "移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词",
+   "updatedAt": "2026-12-26T06:31:43+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.sgmodule",
+   "scripts": [
+    "Dianping.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/dianping/dianping.sgmodule"
+  },
+  {
+   "slug": "poizon",
+   "name": "得物去广告",
+   "author": "杏九",
+   "desc": "移除「我的」页创作中心/钱包/卖家入口/省钱神券/工具箱、「探索」页鉴别服务/玩一玩/买卖闲置/得物月付、「得物」页顶部玉龙出场tab/灵感tab/视频tab、「购买」页顶部11.11tab、搜索词联想、猜你想搜、热搜榜、评价页顶部去晒单、搜索页顶部视频tab、订单页热销/回购提示气泡及为你推荐",
+   "updatedAt": "2026-11-27T08:46:54+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Poizon/main/Poizon.plugin",
+   "scripts": [
+    "Poizon.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/poizon/poizon.sgmodule"
+  },
+  {
+   "slug": "fliggy",
+   "name": "飞猪去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页",
+   "updatedAt": "2026-12-07T04:47:55+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.plugin",
+   "scripts": [
+    "Fliggy.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/fliggy/fliggy.sgmodule"
+  },
+  {
+   "slug": "foodpanda",
+   "name": "foodpanda去广告",
+   "author": "杏九",
+   "desc": "移除「美食」页横幅/再次訂購/觀看精選/快閃優惠/人氣品牌/人氣餐廳/最低運費/一人餐/不如試新嘢、「生活百貨」页日常必需品/精選內容 以及搜索页人氣品牌与熱門搜尋",
+   "updatedAt": "2026-11-27T08:43:55+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/foodpanda/main/foodpanda.plugin",
+   "scripts": [
+    "foodpanda.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/foodpanda/foodpanda.sgmodule"
+  },
+  {
+   "slug": "haidilao",
+   "name": "海底捞去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告与首页顶部轮播/广告位",
+   "updatedAt": "2026-12-08T05:19:56+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Haidilao/main/Haidilao.plugin",
+   "scripts": [
+    "Haidilao.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/haidilao/haidilao.sgmodule"
+  },
+  {
+   "slug": "burgerking",
+   "name": "汉堡王中国去广告",
+   "author": "杏九",
+   "desc": "移除弹窗广告、首页顶部轮播、首页国王卡推广横幅、首页热门活动卡片、首页活动浮窗/新人专享券/推广通知条、优惠页顶部推广横幅、点餐页顶部推广横幅与弹窗广告、点餐券包横幅与搜索热词、订单详情页与支付页广告及商城页国王卡横幅",
+   "updatedAt": "2026-12-27T15:22:24+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.sgmodule",
+   "scripts": [
+    "BurgerKing.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/burgerking/burgerking.sgmodule"
+  },
+  {
+   "slug": "umetrip",
+   "name": "航旅纵横去广告",
+   "author": "杏九",
+   "desc": "精简首页、精简我的页面",
+   "updatedAt": "2026-11-27T08:35:24+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Umetrip/main/umetrip.plugin",
+   "scripts": [
+    "umetrip.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/umetrip/umetrip.sgmodule"
+  },
+  {
+   "slug": "freshippo",
+   "name": "盒马去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、移除弹窗广告、精简首页、精简购物车页、精简我的页 支持自定义我的页",
+   "updatedAt": "2026-12-12T05:43:15+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Freshippo/main/Freshippo.sgmodule",
+   "scripts": [
+    "Freeshippo.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/freshippo/freshippo.sgmodule"
+  },
+  {
+   "slug": "h-would-group",
+   "name": "华住会去广告",
+   "author": "杏九",
+   "desc": "移除华住会弹窗广告、搜索推荐词、酒店详情页附近推荐 精简首页/我的页/会员页 支持自定义部分底栏 支持自定义首页/我的页",
+   "updatedAt": "2026-12-17T12:17:18+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/H-Would-Group/main/H%20Would%20Group.sgmodule",
+   "scripts": [
+    "H%20Would%20Group-Surge.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/h-would-group/h-would-group.sgmodule"
+  },
+  {
+   "slug": "jin-jiang-hotels",
+   "name": "锦江荟去广告",
+   "author": "杏九",
+   "desc": "移除锦江荟开屏广告、弹窗广告、精简首页 精简我的页 支持自定义隐藏底部「问AI或按住说话」、首页活动模块、我的页Plus卡与详情页附近酒店",
+   "updatedAt": "2026-12-18T11:24:04+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Jin-Jiang-Hotels/main/Jin%20Jiang%20Hotels.sgmodule",
+   "scripts": [
+    "Jin%20Jiang%20Hotels.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/jin-jiang-hotels/jin-jiang-hotels.sgmodule"
+  },
+  {
+   "slug": "kfc",
+   "name": "肯德基去广告",
+   "author": "杏九",
+   "desc": "移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页",
+   "updatedAt": "2026-12-22T16:20:56+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.sgmodule",
+   "scripts": [
+    "KFC.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/kfc/kfc.sgmodule"
+  },
+  {
+   "slug": "mcdonalds",
+   "name": "麦当劳去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告",
+   "updatedAt": "2026-12-17T06:11:52+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin",
+   "scripts": [
+    "McDonalds.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/mcdonalds/mcdonalds.sgmodule"
+  },
+  {
+   "slug": "maoyan",
+   "name": "猫眼去广告",
+   "author": "杏九",
+   "desc": "精简首页及各分页/演出页及各分页/搜索页/我的页 支持自定义首页/搜索页/演出页/我的页",
+   "updatedAt": "2026-12-21T07:47:10+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.sgmodule",
+   "scripts": [
+    "Maoyan.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/maoyan/maoyan.sgmodule"
+  },
+  {
+   "slug": "meituan-waimai",
+   "name": "美团外卖去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、首页弹窗/二楼/搜索轮播/角标/信息流广告与运营卡、搜索热榜、频道页/闪购页/买药页/订单详情页广告与推荐、我的页神券与食安横幅及底部猜你喜欢，并提供底栏神券与我的页模块独立开关",
+   "updatedAt": "2026-12-28T15:06:44+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.sgmodule",
+   "scripts": [
+    "Meituan%20Waimai.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/meituan-waimai/meituan-waimai.sgmodule"
+  },
+  {
+   "slug": "paijitang",
+   "name": "拍机堂去广告",
+   "author": "杏九",
+   "desc": "移除开屏/弹窗/浮窗/横幅广告",
+   "updatedAt": "2026-12-04T08:14:08+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Paijitang/main/Paijitang.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/paijitang/paijitang.sgmodule"
+  },
+  {
+   "slug": "luckincoffee",
+   "name": "瑞幸咖啡去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、首页/菜单页弹窗、我的页促销双卡与横幅广告、菜单页分类间横幅广告、新人/AR营销弹窗、任务推送条、跑马灯及底栏「特惠」角标；支持自定义隐藏首页中部促销三卡片、AI Lucky 悬浮球、首页底部即享商品瀑布流、我的页小幸运、礼品卡及咖啡日历",
+   "updatedAt": "2026-12-22T04:04:48+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/LuckinCoffee/main/LuckinCoffee.sgmodule",
+   "scripts": [
+    "LuckinCoffee.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/luckincoffee/luckincoffee.sgmodule"
+  },
+  {
+   "slug": "samsclub",
+   "name": "山姆去广告",
+   "author": "杏九",
+   "desc": "移除弹窗广告、精简首页、精简购物车页、精简我的页、精简搜索页",
+   "updatedAt": "2026-12-13T06:55:15+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/SamsClub/main/SamsClub.plugin",
+   "scripts": [
+    "SamsClub.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/samsclub/samsclub.sgmodule"
+  },
+  {
+   "slug": "btg-homeinns",
+   "name": "首旅如家去广告",
+   "author": "杏九",
+   "desc": "移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点",
+   "updatedAt": "2026-12-25T15:56:03+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.sgmodule",
+   "scripts": [
+    "BTG-Homeinns.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/btg-homeinns/btg-homeinns.sgmodule"
+  },
+  {
+   "slug": "taobao",
+   "name": "淘宝去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流；已兼容淘宝全球版",
+   "updatedAt": "2026-12-09T16:35:02+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.sgmodule",
+   "scripts": [
+    "Taobao.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/taobao/taobao.sgmodule"
+  },
+  {
+   "slug": "tmall",
+   "name": "天猫去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告与弹窗广告 移除浮标 精简首页 移除信息流广告 移除底部浮条 支持自定义首页 移除我的页与首页下拉二楼 移除搜索框填充词 精简搜索页 精简消息页 精简我的页 精简购物车页",
+   "updatedAt": "2026-12-14T09:41:49+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Tmall/main/Tmall.plugin",
+   "scripts": [
+    "Tmall.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/tmall/tmall.sgmodule"
+  },
+  {
+   "slug": "meruki",
+   "name": "挖煤姬去广告",
+   "author": "杏九",
+   "desc": "移除广告 支持自定义界面",
+   "updatedAt": "2026-12-04T15:33:15+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Meruki/main/Meruki.plugin",
+   "scripts": [
+    "Meruki.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/meruki/meruki.sgmodule"
+  },
+  {
+   "slug": "walmart",
+   "name": "沃尔玛去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、首页新人三单、搜索框填充词、搜索发现、购物车/我的页推荐瀑布流 我的页领购物卡营销行与体验调研横幅",
+   "updatedAt": "2026-12-16T11:14:42+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Walmart/main/Walmart.plugin",
+   "scripts": [
+    "Walmart.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/walmart/walmart.sgmodule"
+  },
+  {
+   "slug": "hilton",
+   "name": "希尔顿荣誉客会去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页",
+   "updatedAt": "2026-12-18T16:01:35+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule",
+   "scripts": [
+    "Hilton.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/hilton/hilton.sgmodule"
+  },
+  {
+   "slug": "starbucks",
+   "name": "星巴克中国去广告",
+   "author": "杏九",
+   "desc": "移除开屏广告、弹窗广告 精简首页 精简我的页 移除咖快/专星送顶部横幅",
+   "updatedAt": "2026-12-17T08:32:23+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Starbucks/main/Starbucks.plugin",
+   "scripts": [
+    "Starbucks.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/starbucks/starbucks.sgmodule"
+  },
+  {
+   "slug": "atour",
+   "name": "亚朵去广告",
+   "author": "杏九",
+   "desc": "精简首页 精简搜索页 精简我的页 支持自定义首页/我的页/搜索页",
+   "updatedAt": "2026-12-18T08:19:37+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Atour/main/Atour.sgmodule",
+   "scripts": [
+    "Atour.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/atour/atour.sgmodule"
+  },
+  {
+   "slug": "youku",
+   "name": "优酷去广告",
+   "author": "杏九",
+   "desc": "移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 67 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效",
+   "updatedAt": "2026-12-25T05:44:23+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.sgmodule",
+   "scripts": [
+    "Youku.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/youku/youku.sgmodule"
+  },
+  {
+   "slug": "zhihu",
+   "name": "知乎去广告",
+   "author": "杏九",
+   "desc": "移除开屏/首页Banner/信息流/搜索/回答等全场景广告 支持插件开关及App内「首页/我的页-侧边栏-Zhihu」控制隐藏/恢复60项细分开关",
+   "updatedAt": "2026-12-19T10:38:02+00:00",
+   "source": "Surge 版镜像 https://raw.githubusercontent.com/xingjiu29/Zhihu/main/Zhihu.sgmodule",
+   "scripts": [
+    "Zhihu.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/zhihu/zhihu.sgmodule"
+  },
+  {
+   "slug": "3hk",
+   "name": "3HK去广告",
+   "author": "杏九",
+   "desc": "移除 My3 App 的 Christmas Crush 全屏活动弹窗，并移除首页 Travel AI 头像入口",
+   "updatedAt": "2026-12-11T05:23:03+00:00",
+   "source": "Loon 版转换 https://raw.githubusercontent.com/xingjiu29/3HK/main/3HK.plugin",
+   "scripts": [
+    "3HK.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xing9/3hk/3hk.sgmodule"
+  }
+ ]
+}

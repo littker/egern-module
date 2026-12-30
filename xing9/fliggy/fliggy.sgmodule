@@ -1,0 +1,45 @@
+# 由 xing9/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.plugin
+# 原作者 杏九，目录 https://xingjiu29.github.io/XinG9/
+#!name=飞猪去广告
+#!desc=移除开屏广告、「首页」猜你喜欢、推广位、「我的」页营销位、底部瀑布流、「搜索」页搜索发现与榜单、商品详情页底部为你推荐、精简酒店/机票/火车票/租车/汽车票页
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://raw.githubusercontent.com/xingjiu29/Fliggy/main/Fliggy.png
+
+[Rule]
+DOMAIN-SUFFIX,h-adashx.ut.fliggy.com,REJECT
+DOMAIN-SUFFIX,wgo.mmstat.com,REJECT
+DOMAIN-SUFFIX,log.mmstat.com,REJECT
+DOMAIN-SUFFIX,s-gm.mmstat.com,REJECT
+
+[URL Rewrite]
+mtop\.fliggy\.crm\.pageresources - reject-dict
+mtop\.fliggy\.crm\.popresource - reject-dict
+mtop\.fliggy\.crm\.screen\.predict - reject-dict
+mtop\.trip\.my\.recommendcard - reject-dict
+mtop\.fliggy\.tripzoo\.newcrowd\.couponlist - reject-dict
+mtop\.trip\.marketing\.section - reject-dict
+mtop\.trip\.hotel\.bnbguessyoulikev2 - reject-dict
+mtop\.trip\.hotel\.guess\.recommend - reject-dict
+mtop\.trip\.hotel\.homerecommend - reject-dict
+mtop\.trip\.hotel\.hotelhome - reject-dict
+mtop\.trip\.train\.coupon - reject-dict
+mtop\.trip\.train\.queryrecommendroute - reject-dict
+mtop\.fliggy\.recommend\.common\.guess\.tab\.feeds - reject-dict
+mtop\.trip\.tfsug\.home\.topbanner - reject-dict
+mtop\.trip\.traffic\.prefetchresource - reject-dict
+mtop\.trip\.train\.homepage - reject-dict
+mtop\.trip\.tfsug\.sug\.list - reject-dict
+mtop\.trip\.cheap\.flight\.suggest - reject-dict
+mtop\.trip\.train\.searchranklist - reject-dict
+mtop\.trip\.bus\.bushomepage - reject-dict
+mtop\.trip\.tfsug\.home - reject-dict
+mtop\.trip\.traffic\.homepage\.gateway - reject-dict
+mtop\.trip\.ftaxi\.promotion\.cards\.suggest - reject-dict
+mtop\.trip\.hotel\.recommend - reject-dict
+
+[Script]
+飞猪去广告 = type=http-response,pattern=^https:\/\/acs\.m\.taobao\.com\/gw\/mtop\.(?:fliggy\.crm\.screen\.availablesplashstrategies|trip\.badge\.query|trip\.search\.hotword\.rax|fliggy\.traveldetail\.ultron\.detail\.thirdscreen\.get|fliggy\.ssif\.pattern\.home|fliggy\.guide\.pattern\.route)/[0-9.]+,requires-body=1,timeout=30,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/fliggy/Fliggy.js
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com

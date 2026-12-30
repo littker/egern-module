@@ -1,0 +1,18 @@
+# 由 xing9/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://raw.githubusercontent.com/xingjiu29/foodpanda/main/foodpanda.plugin
+# 原作者 杏九，目录 https://xingjiu29.github.io/XinG9/
+#!name=foodpanda去广告
+#!desc=移除「美食」页横幅/再次訂購/觀看精選/快閃優惠/人氣品牌/人氣餐廳/最低運費/一人餐/不如試新嘢、「生活百貨」页日常必需品/精選內容 以及搜索页人氣品牌与熱門搜尋
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/55/cc/8d55cc68-daf8-569c-0684-05158e5fb87a/AppIcon-0-0-1x_U007ephone-0-1-0-85-220.png/512x512bb.jpg
+
+[Rule]
+DOMAIN-SUFFIX,dh-adtech.net,REJECT
+DOMAIN,at-display-as.deliveryhero.io,REJECT
+DOMAIN-SUFFIX,display-cdn.dh-adtech.net,REJECT
+
+[Script]
+foodpanda = type=http-response,pattern=^https:\/\/[a-z]+\.fd-api\.com\/graphql,requires-body=1,timeout=30,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/foodpanda/foodpanda.js
+
+[MITM]
+hostname = %APPEND% hk.fd-api.com, sg.fd-api.com, static.fd-api.com, global.fd-api.com, localization.fd-api.com, *.fd-api.com

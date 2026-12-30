@@ -1,0 +1,13 @@
+# 由 xing9/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.plugin
+# 原作者 杏九，目录 https://xingjiu29.github.io/XinG9/
+#!name=麦当劳去广告
+#!desc=移除开屏广告
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://raw.githubusercontent.com/xingjiu29/McDonalds/main/McDonalds.jpg
+
+[Script]
+麦当劳开屏 = type=http-response,pattern=^https?:\/\/api\d*\.mcd\.cn\/bff\/portal\/home\/splash,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/mcdonalds/McDonalds.js
+
+[MITM]
+hostname = %APPEND% api.mcd.cn, api2.mcd.cn, api3.mcd.cn

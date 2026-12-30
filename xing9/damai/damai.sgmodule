@@ -1,0 +1,28 @@
+# 由 xing9/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.plugin
+# 原作者 杏九，目录 https://xingjiu29.github.io/XinG9/
+#!name=大麦去广告
+#!desc=移除开屏广告、弹窗广告、更新提示、精简首页、精简影院·场馆页、精简我的页、精简搜索页，支持自定义首页
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://raw.githubusercontent.com/xingjiu29/Damai/main/Damai.png
+#!arguments=hide_home_hotitem:true,hide_home_hotshow:true,hide_home_movie_coming:true
+#!arguments-desc=hide_home_hotitem:首页隐藏「必看演出」\nhide_home_hotshow:首页隐藏「热映电影」\nhide_home_movie_coming:首页隐藏「待映电影」
+
+[Rule]
+AND,((DOMAIN,acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,guide-acs.m.taobao.com),(PROTOCOL,QUIC)),REJECT
+
+[Header Rewrite]
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-replace Accept-Encoding gzip
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del available-dictionary
+http-request ^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/ header-del x-zstd
+
+[Script]
+大麦去广告 = type=http-response,pattern=^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.damai\.,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/damai/Damai.js,argument="hide_home_hotitem={{{hide_home_hotitem}}}&hide_home_hotshow={{{hide_home_hotshow}}}&hide_home_movie_coming={{{hide_home_movie_coming}}}"
+大麦更新提示 = type=http-response,pattern=^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.alibaba\.emas\.publish\.update\.get\/,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/damai/Damai.js,argument="hide_home_hotitem={{{hide_home_hotitem}}}&hide_home_hotshow={{{hide_home_hotshow}}}&hide_home_movie_coming={{{hide_home_movie_coming}}}"
+大麦电影广告 = type=http-response,pattern=^https?:\/\/(?:acs|guide-acs)\.m\.taobao\.com\/gw\/mtop\.film\.,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/damai/Damai.js,argument="hide_home_hotitem={{{hide_home_hotitem}}}&hide_home_hotshow={{{hide_home_hotshow}}}&hide_home_movie_coming={{{hide_home_movie_coming}}}"
+
+[MITM]
+hostname = %APPEND% acs.m.taobao.com, guide-acs.m.taobao.com, *.gds.alibabadns.com

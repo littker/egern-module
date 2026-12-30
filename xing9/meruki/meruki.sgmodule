@@ -1,0 +1,13 @@
+# 由 xing9/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://raw.githubusercontent.com/xingjiu29/Meruki/main/Meruki.plugin
+# 原作者 杏九，目录 https://xingjiu29.github.io/XinG9/
+#!name=挖煤姬去广告
+#!desc=移除广告 支持自定义界面
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/a5/00/d2/a500d2d7-8be6-c418-e1ed-cba7a66de0ac/AppIcon-0-0-1x_U007epad-0-9-0-85-220.png/512x512bb.jpg
+
+[Script]
+挖煤姬去广告 = type=http-response,pattern=^https:\/\/app\.meruki\.cn\/\?.*n=Sig\.Front\.,requires-body=1,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/meruki/Meruki.js,argument="guides={{{guides}}}&experiences={{{experiences}}}&zones={{{zones}}}&goods={{{goods}}}&coupon={{{coupon}}}&hotsearch={{{hotsearch}}}"
+
+[MITM]
+hostname = %APPEND% app.meruki.cn, h5.meruki.cn, web.doorzo.cn

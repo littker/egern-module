@@ -1,0 +1,14 @@
+# 由 xing9/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://raw.githubusercontent.com/xingjiu29/3HK/main/3HK.plugin
+# 原作者 杏九，目录 https://xingjiu29.github.io/XinG9/
+#!name=3HK去广告
+#!desc=移除 My3 App 的 Christmas Crush 全屏活动弹窗，并移除首页 Travel AI 头像入口
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7d/1c/c2/7d1cc281-fd2e-7e9f-cec0-0d7701db434b/AppIcon-0-0-1x_U007emarketing-0-11-0-0-0-85-220.png/512x512bb.jpg
+
+[Script]
+3HK弹窗 = type=http-response,pattern=^https:\/\/capps\.three\.com\.hk\/My3App\/banner,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/3hk/3HK.js
+Travel AI = type=http-response,pattern=^https:\/\/capps\.three\.com\.hk\/My3App\/appConfig,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/3hk/3HK.js
+
+[MITM]
+hostname = %APPEND% capps.three.com.hk

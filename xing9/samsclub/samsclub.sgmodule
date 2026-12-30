@@ -1,0 +1,25 @@
+# 由 xing9/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://raw.githubusercontent.com/xingjiu29/SamsClub/main/SamsClub.plugin
+# 原作者 杏九，目录 https://xingjiu29.github.io/XinG9/
+#!name=山姆去广告
+#!desc=移除弹窗广告、精简首页、精简购物车页、精简我的页、精简搜索页
+#!author=杏九
+#!homepage=https://t.me/XinG9102
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/89/42/39/894239bb-47a9-0cef-91f8-d2e343c95599/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg
+
+[Rule]
+AND,((DOMAIN,api-sams.walmartmobile.cn),(DEST-PORT,443),(NOT,((PROTOCOL,HTTPS)))),REJECT
+AND,((DOMAIN,api-sams.walmartmobile.cn),(PROTOCOL,QUIC)),REJECT
+
+[URL Rewrite]
+^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/goods-sr-portal\/cartRecommend - reject-dict
+
+[Header Rewrite]
+http-request ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-replace Accept-Encoding gzip
+http-request ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del available-dictionary
+http-request ^https?:\/\/api-sams\.walmartmobile\.cn\/ header-del x-zstd
+
+[Script]
+山姆去广告 = type=http-response,pattern=^https?:\/\/api-sams\.walmartmobile\.cn\/api\/v\d+\/sams\/,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xing9/samsclub/SamsClub.js
+
+[MITM]
+hostname = %APPEND% api-sams.walmartmobile.cn
