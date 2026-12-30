@@ -1,0 +1,15 @@
+# 由 devchristian/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/devchristian1337/loon-plugins/blob/main/Plugins/X.lpx
+# 原作者 devchristian1337，目录 https://github.com/devchristian1337/loon-plugins/
+#!name=X AdBlock
+#!desc=Removes the promoted posts and ad carousels from the Home timeline of the X (Twitter) web app, used in Safari or added to the Home Screen. Optional: hide the "Who to follow" and message prompt modules. The native X app pins its certificates and is not supported.
+#!author=devchristian1337
+#!homepage=https://github.com/devchristian1337/loon-plugins/blob/main/README.md
+#!icon=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/x.png
+#!arguments=remove_promoted:true,remove_ad_carousels:true,remove_who_to_follow:false,remove_message_prompt:false,debug:false
+#!arguments-desc=remove_promoted:Remove promoted posts\nremove_ad_carousels:Remove ad carousels\nremove_who_to_follow:Hide "Who to follow"\nremove_message_prompt:Hide message prompts\ndebug:Debug log
+
+[Script]
+X timeline ads = type=http-response,pattern=^https:\/\/x\.com\/(i\/api\/)?graphql\/[^/]+\/(HomeTimeline|HomeLatestTimeline),requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/devchristian/x/x-adblock.js,argument="remove_promoted={{{remove_promoted}}}&remove_ad_carousels={{{remove_ad_carousels}}}&remove_who_to_follow={{{remove_who_to_follow}}}&remove_message_prompt={{{remove_message_prompt}}}&debug={{{debug}}}"
+
+[MITM]
+hostname = %APPEND% x.com

@@ -1,0 +1,65 @@
+{
+ "upstream": "https://github.com/devchristian1337/loon-plugins",
+ "commit": "b887f0db834cd91412dfbc69f7e09ff1f1a0bc1c",
+ "count": 6,
+ "plugins": [
+  {
+   "slug": "badoo",
+   "name": "Badoo AdBlock",
+   "source_file": "Badoo.lpx",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/devchristian/badoo/badoo.sgmodule"
+  },
+  {
+   "slug": "soundcloud",
+   "name": "SoundCloud",
+   "source_file": "SoundCloud.lpx",
+   "scripts": [
+    "soundcloud-upsells.js",
+    "soundcloud.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/devchristian/soundcloud/soundcloud.sgmodule"
+  },
+  {
+   "slug": "spotify",
+   "name": "Spotify",
+   "source_file": "Spotify.lpx",
+   "scripts": [
+    "spot-NoHomeAd.js",
+    "spot-NoScrollAd.js",
+    "spot-NoSearchAd.js",
+    "spot-gabo.js",
+    "spot-proto-ev3.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/devchristian/spotify/spotify.sgmodule"
+  },
+  {
+   "slug": "tinder",
+   "name": "Tinder AdBlock",
+   "source_file": "Tinder.lpx",
+   "scripts": [
+    "tinder-adblock.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/devchristian/tinder/tinder.sgmodule"
+  },
+  {
+   "slug": "x",
+   "name": "X AdBlock",
+   "source_file": "X.lpx",
+   "scripts": [
+    "x-adblock.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/devchristian/x/x.sgmodule"
+  },
+  {
+   "slug": "youtube",
+   "name": "YouTube",
+   "source_file": "YouTube.lpx",
+   "scripts": [
+    "request.min.js",
+    "response.min.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/devchristian/youtube/youtube.sgmodule"
+  }
+ ]
+}

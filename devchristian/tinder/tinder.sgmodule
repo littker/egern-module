@@ -1,0 +1,14 @@
+# 由 devchristian/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/devchristian1337/loon-plugins/blob/main/Plugins/Tinder.lpx
+# 原作者 devchristian1337，目录 https://github.com/devchristian1337/loon-plugins/
+#!name=Tinder AdBlock
+#!desc=Hides the ads in the card stack and the Gold/Platinum upsells of the Tinder app. Premium features are not unlocked: they are enforced by the server.
+#!author=devchristian1337
+#!homepage=https://github.com/devchristian1337/loon-plugins/blob/main/README.md
+#!icon=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/tinder.png
+
+[Script]
+Tinder meta = type=http-response,pattern=^https:\/\/api\.gotinder\.com\/v2\/meta(\?.*)?$,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/devchristian/tinder/tinder-adblock.js
+Tinder profile = type=http-response,pattern=^https:\/\/api\.gotinder\.com\/v2\/profile\?include=.*(feature_access|paywalls|purchase),requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/devchristian/tinder/tinder-adblock.js
+
+[MITM]
+hostname = %APPEND% api.gotinder.com

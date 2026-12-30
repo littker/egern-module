@@ -43,6 +43,19 @@ def loon_to_surge(text, slug):
         m = re.match(r"^(\w+)\s*=\s*switch\s*,\s*(\w+)(?:\s*,\s*tag=([^,]+))?(?:\s*,\s*desc=(.+))?$", line)
         if m:
             args.append((m.group(1), m.group(2), (m.group(3) or m.group(1)).strip()))
+            continue
+        m = re.match(r'^(\w+)\s*=\s*(?:select|input)\s*,\s*"([^"]*)"', line)
+        if m:
+            tag = re.search(r",tag=([^,]+)", line)
+            args.append((m.group(1), m.group(2), (tag.group(1) if tag else m.group(1)).strip()))
+    defaults = {k: v for k, v, _ in args}
+
+    def cond_ok(line):
+        """DSL 条件 ${key} == 值 与参数默认值不符时整行不生效。"""
+        for key, val in re.findall(r'\$\{(\w+)\} == (true|false|"[^"]*")', line):
+            if key in defaults and defaults[key] != val.strip('"'):
+                return False
+        return True
     out = []
     out.append(f"#!name={meta.get('name', slug)}")
     if meta.get("desc"):
@@ -57,6 +70,9 @@ def loon_to_surge(text, slug):
         out.append("#!arguments-desc=" + "\\n".join(f"{k}:{t}" for k, _, t in args))
     url_rewrites, header_rewrites, body_rewrites, scripts, map_locals = [], [], [], [], []
     for line in sections.get("rewrite", []):
+        if not cond_ok(line):
+            out.append(f"# dropped(开关默认关，条件不成立): {line[:120]}")
+            continue
         m = re.match(r"^request if \$\{url\} ~= /(.+?)/[a-z]* then reject_dict\(\d+\)$", line)
         if m:
             url_rewrites.append(f"{m.group(1)} - reject-dict")
@@ -97,6 +113,12 @@ def loon_to_surge(text, slug):
                 data = mm.group(2).replace('\\"', '"')
                 map_locals.append(f'{pat} data-type=text data="{data}" status-code={mm.group(1)} header="Content-Type:application/json"')
                 continue
+        if pat and re.search(r"then reject_video\(\d+\)$", line):
+            url_rewrites.append(f"{pat} - reject-video")
+            continue
+        if pat and re.search(r"then reject_dict\(\d+\)$", line):
+            url_rewrites.append(f"{pat} - reject-dict")
+            continue
         if pat and re.search(r"then reject(?:\(\d+\))?$", line):
             url_rewrites.append(f"{pat} - reject")
             continue
@@ -113,6 +135,10 @@ def loon_to_surge(text, slug):
         if m:
             body_rewrites.append(f"http-response-jq {m.group(1)} '{m.group(2)}'")
             continue
+        m = re.match(r"^(\S+) response-header-replace (\S+) (.+)$", line)
+        if m:
+            header_rewrites.append(f"http-response {m.group(1)} header-replace {m.group(2)} {m.group(3)}")
+            continue
         m = re.match(r"^(\S+) header-replace (\S+) (.+)$", line)
         if m:
             header_rewrites.append(f"http-request {m.group(1)} header-replace {m.group(2)} {m.group(3)}")
@@ -128,6 +154,24 @@ def loon_to_surge(text, slug):
             continue
         out.append(f"# dropped(未映射 Rewrite): {line}")
     for line in sections.get("script", []):
+        if not cond_ok(line):
+            out.append(f"# dropped(开关默认关，条件不成立): {line[:120]}")
+            continue
+        m = re.match(r'^cron "([^"]+)" script-path=(\S+?)(?:,(.*))?$', line)
+        if m:
+            cron_expr, url, opts = m.group(1), m.group(2), m.group(3) or ""
+            tag = re.search(r"tag=([^,]+)", opts)
+            parts = ["type=cron", f'cronexp="{cron_expr}"', f"script-path={url}"]
+            tm = re.search(r"timeout=(\d+)", opts)
+            if tm:
+                parts.append(f"timeout={tm.group(1)}")
+            argm = re.search(r"argument=\[([^\]]*)\]", opts)
+            if argm:
+                keys = re.findall(r"\{(\w+)\}", argm.group(1))
+                if keys:
+                    parts.append('argument="' + "&".join(k + "={{{" + k + "}}}" for k in keys) + '"')
+            scripts.append(f"{tag.group(1) if tag else slug} = " + ",".join(parts))
+            continue
         m = re.match(r'^cron "([^"]+)" then script\("([^"]+)"\) with (.+)$', line)
         if m:
             cron_expr, url, opts = m.groups()

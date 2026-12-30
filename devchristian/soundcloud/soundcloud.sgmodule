@@ -1,0 +1,16 @@
+# 由 devchristian/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/devchristian1337/loon-plugins/blob/main/Plugins/SoundCloud.lpx
+# 原作者 devchristian1337，目录 https://github.com/devchristian1337/loon-plugins/
+#!name=SoundCloud
+#!desc=Unlocks SoundCloud Go+ features. Hiding the Upgrade tab and the "listen without ads" badge is optional.
+#!author=devchristian1337
+#!homepage=https://github.com/devchristian1337/loon-plugins/blob/main/README.md
+#!icon=https://raw.githubusercontent.com/devchristian1337/loon-plugins/refs/heads/main/App-Icons/soundcloud.png
+#!arguments=hide_upsells:true
+#!arguments-desc=hide_upsells:Hide upgrade entry points
+
+[Script]
+SoundCloud Go+ = type=http-response,pattern=https://api-mobile.soundcloud.com/configuration/ios,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/devchristian/soundcloud/soundcloud.js,argument="hide_upsells={{{hide_upsells}}}"
+SoundCloud Upsells = type=http-response,pattern=https://graph.soundcloud.com/graphql,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/devchristian/soundcloud/soundcloud-upsells.js
+
+[MITM]
+hostname = %APPEND% api-mobile.soundcloud.com, graph.soundcloud.com
