@@ -1,0 +1,13 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/quark-sign.plugin
+# 原作者 xiang-0925，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=夸克网盘每日签到
+#!desc=打开夸克点一次签到存请求，之后每天 9:10 自动签到
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/02/69/e1/0269e1f4-1ace-5a2c-2067-75319a9e09fd/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg
+
+[Script]
+夸克签到存请求 = type=http-request,pattern=^https:\/\/drive-member\.quark\.cn\/1\/clouddrive\/capacity\/growth\/sign,requires-body=1,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/quark-sign/quark-sign.js
+夸克每日签到 = type=cron,cronexp="10 9 * * *",script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/quark-sign/quark-sign.js,timeout=60
+
+[MITM]
+hostname = %APPEND% drive-member.quark.cn

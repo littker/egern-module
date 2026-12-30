@@ -1,0 +1,13 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/quark-scan-sign.plugin
+# 原作者 Nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=夸克扫描王签到
+#!desc=每天 8:50 自动签到，首次手动签一次存请求
+#!author=Nono
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/0d/fe/52/0dfe524d-8496-b79b-fe38-f6506f581d03/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg
+
+[Script]
+QuarkScanSign-save = type=http-request,pattern=^https:\/\/scan-order\.quark\.cn\/api\/sd6hJds8SIgn\/pOcKNmTupWelFare,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/quark-scan-sign/quark-scan-sign.js
+QuarkScanSign = type=cron,cronexp="50 8 * * *",script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/quark-scan-sign/quark-scan-sign.js,timeout=30
+
+[MITM]
+hostname = %APPEND% scan-order.quark.cn

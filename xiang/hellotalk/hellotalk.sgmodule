@@ -1,0 +1,54 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/hellotalk.plugin
+# 原作者 xiang-0925，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=HelloTalk 去广告与界面精简 1267
+#!desc=过滤部分找语伴广告和动态横幅，精简语聊房与「我的」课程中心，移除工具栏配置。收藏、记事本入口可能隐藏。共享广告域名规则可能影响其他应用。请勿与旧版或单项补丁叠加。
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7a/f7/b3/7af7b323-77f2-4239-695c-73ffeb3f081d/AppIcon-0-0-1x_U007epad-0-1-0-0-85-220.png/256x256bb.jpg
+
+[Rule]
+DOMAIN,adx.mosspf.net,REJECT
+DOMAIN,api.mosspf.net,REJECT
+DOMAIN,api.firwinds.site,REJECT
+DOMAIN,net.mtgglobals.com,REJECT
+DOMAIN,api.haobird.site,REJECT
+DOMAIN,creatives.irosig.io,REJECT
+DOMAIN,gdl.ibl-video.site,REJECT
+
+[URL Rewrite]
+^https:\/\/(?:api-accelerate|api-global|api)\.hellotalk8\.com(?::443)?\/api\/login_config\/business\/(?:advert|rewarded_advert|ht_advert)\/?(?:\?|$) - reject
+^https://(?:ali-global-cdn|ali-hk-cdn|hk-head-cdn|cdn-global|cdn-cn)\.hellotalk8\.com/prod/ad/own(?:/|\?|$) - reject
+^https://api-accelerate\.hellotalk8\.com/go_moment/v2/tag_square_aggregate(?:\?|$) - reject
+^https://api\.(?:haobird|firwinds)\.site/Ad/GetUniAd/?\?(?:[^&]*&)*app_key=10609734(?:&|$) - reject
+^https://creatives\.irosig\.io/r/[^?]+\?(?:[^&]*&)*vendor_name=HelloTalk(?:%|[+&-]|$) - reject
+^https://gdl\.ibl-video\.site/as/web-source/[^?]+\?(?:[^&]*&)*app_key=10609734(?:&|$) - reject
+^https:\/\/api-accelerate\.hellotalk8\.com(?::443)?\/learn_tab\/v4\/profile\/learn_record\/entry\/?(?:\?|$) - reject
+
+[Body Rewrite]
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/livehub/operation_location/list/?\?(?:[^&]*&)*busi_type=2(?:&|$) 'if (.data? | type) == "object" then .data |= ((if (.above_location? | type) == "array" then .above_location = [] else . end) | (if (.below_location? | type) == "array" then .below_location = [] else . end)) else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/config-center/v1/live_voice/comment_greets/?\?(?:[^&]*&)*busi_type=2(?:&|$) 'if (.data? | type) == "array" and all(.data[]; type == "object" and has("lang_greet")) then .data = [] else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/livehub/voice_room_info/?(?:\?|$) 'if (.data? | type) == "object" then .data |= ((if (.config_info? | type) == "object" then .config_info |= with_entries(if (.key == "gift_send_show" or .key == "show_blind_box_gift") and (.value | type) == "boolean" then .value = false else . end) else . end) | (if (.req_user_info? | type) == "object" and (.req_user_info.is_show_week_card? | type) == "boolean" then .req_user_info.is_show_week_card = false else . end)) else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/config-center/v2/platform/banner(?:\?|$) 'if (.data | type) == "array" then .data |= map(if (.banner? | type) == "array" then .banner = [] else . end) else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/config-center/v1/top_menu(?:\?|$) 'if (.data.chat? | type) == "array" then .data.chat |= map(select(.title != "商城" and .title != "VIP特权指南" and .title != "超级曝光" and .title != "更多会员福利" and .title != "帖文加热" and .title != "话题广场" and .title != "周边")) else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/virtual_product/v1/recommend/post_recommend_btn(?:\?|$) 'if .data.show_btn? == 1 then .data.show_btn = 0 else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/education/student/course/chat_list_banner(?:\?|$) 'if (.data? | type) == "object" then .data.show = false | .data.banner = null else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/member_privilege_center/v3/vip_trial/banner(?:\?|$) 'if (.data? | type) == "object" then .data.banner = null else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/config-center/v1/vip_page_banner(?:\?|$) 'if (.data? | type) == "object" then .data |= (.banner_img = "" | .multi_banner_img = null | .banner_list = null | .video_cover = "" | .video_url = "") else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/learn_tab/v3/chat_top(?:\?|$) 'if (.data | type) == "array" then .data |= map(select((.id | tostring) as $id | (["13","900535225","3","900844721","900304689"] | index($id)) == null)) else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/education/lesson_tab/home(?:\?|$) 'if (.data.sections? | type) == "array" then .data.sections = [] else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/learn_tab/v2/office_notices(?:\?|$) 'if (.data | type) == "array" then .data = [] else . end'
+http-response-jq ^https://adx\.mosspf\.net/bid/?(?:\?|$) 'if (.data? | type) == "array" then ["981090006","980168187","10609734-10848482","IOS_MOMENTS_250806-3001581","60018046","ca-app-pub-6456571434208110/6555467739","1965651","980168188","60018047","ca-app-pub-6456571434208110/5478744696","10609734-10435082","10609734-11861454","IOS_SEARCH_250806-6381924","1965932"] as $units | .data |= map(if type == "object" then (.unit_id? | tostring) as $key | if ((.is_success? | tostring) == "1" or .is_success? == true) and ($units | index($key)) != null then {bid_id:"",tp_bid_id:"",cur:"",price:0,cny_price:0,s_pty:0,lurl:"",nurl:"",burl:"",burl_win:"",unit_id:.unit_id,ad_source_id:.ad_source_id,nw_firm_id:.nw_firm_id,is_success:0,err_code:3002211,err_msg:"return empty",expire:0,offer_data:{},adx_mtg_mix_type:0} else . end else . end) else . end'
+http-response-jq ^https://api-accelerate\.hellotalk8\.com/shortflix_api/movie/(?:list/recommend|recommended)(?:\?|$) 'if (.data? | type) == "object" then (if (.data.items? | type) == "array" then .data.items = [] else . end) | (if (.data.banner_items? | type) == "array" then .data.banner_items = [] else . end) | (if (.data.show_title? | type) == "boolean" then .data.show_title = false else . end) else . end'
+http-response-jq ^https:\/\/adx\.mossru\.com(?::443)?\/bid\/?(?:\?|$) 'if (try (.code == 0 and (.data|type) == "array" and any(.data[]; .unit_id? == "IOS_SEARCH_250806-6381924") and (any(.data[]; .unit_id? == "IOS_MOMENTS_250806-3001581") | not)) catch false) then ["981090001","980168188","60018047","10609734-10435082","ca-app-pub-6456571434208110/5478744696","IOS_SEARCH_250806-6381924","10609734-11861454","1965932"] as $units | .data |= map(if type == "object" then (.unit_id? | tostring) as $u | if (.is_success? == 1 and ($units | index($u)) != null) then {bid_id:"",tp_bid_id:"",cur:"",price:0,cny_price:0,s_pty:0,lurl:"",nurl:"",burl:"",burl_win:"",unit_id:.unit_id,ad_source_id:.ad_source_id,nw_firm_id:.nw_firm_id,is_success:0,err_code:3002211,err_msg:"return empty",expire:0,offer_data:{},adx_mtg_mix_type:0} else . end else . end) else . end'
+http-response-jq ^https:\/\/api\.maxesads\.com(?::443)?\/Ad\/GetUniAd\/?(?:\?|$) 'if (try (.code == 1 and .data.req_slot == "10609734-11170933" and (.data | has("ad_id"))) catch false) then .code = -6 | .msg = "Cause there is no ad" | .data = {ad_id:"",title:"",description:"",cta:"",land_url:"",req_slot:.data.req_slot,images:[],icon:{url:"",w:0,h:0},video:{url:"",data:""},display:{data:""}} else . end'
+http-response-jq ^https:\/\/(?:api-global|api)\.hellotalk8\.com(?::443)?\/config-center\/v2\/platform\/banner\/?\?(?:[^&]*&)*position=moment(?:&|$) 'if (try (.code == 0 and (.data | type) == "array") catch false) then .data |= map(if (try (.tab == "recommend" and (.banner | type) == "array") catch false) then .banner = [] else . end) else . end'
+http-response-jq ^https:\/\/(?:api-accelerate|api-global)\.hellotalk8\.com(?::443)?\/user_register_center\/v3\/launch_config\/?(?:\?|$) 'if (try (.data.display_course_tab == 1) catch false) then .data.display_course_tab = 0 else . end'
+http-response-jq ^https:\/\/api-accelerate\.hellotalk8\.com(?::443)?\/config-center\/v1\/vip_promotion_page\/?(?:\?|$) 'if (try (.status == 0 and .code == 0 and (.data | type) == "array") catch false) then .data |= map(if (try ((.is_show | type) == "number" and (.template.is_show | type) == "number" and (.template.privileges | map(.Chinese) | sort) == (["搜索附近的人","解锁谁看了我","无限翻译&字幕"] | sort)) catch false) then .is_show = 0 | .template.is_show = 0 else . end) else . end'
+http-response-jq ^https:\/\/api-accelerate\.hellotalk8\.com(?::443)?\/learn_tab\/v3\/get_course_module\/?(?:\?|$) 'if (try (.status == 0 and (.data.recommend_course | type) == "array") catch false) then .data.recommend_course = [] | if (.data.promotion | type) == "object" then .data.promotion |= (if has("image") then .image = "" else . end | if has("image_goto_url") then .image_goto_url = "" else . end | if has("top_right_text") then .top_right_text = "" else . end | if has("red_dot_position") then .red_dot_position = [] else . end | if has("promotion_md5") then .promotion_md5 = "" else . end) else . end | if (.data.banner | type) == "object" then .data.banner |= (if has("enable") then .enable = false else . end | if has("image_url") then .image_url = "" else . end) else . end else . end'
+http-response-jq ^https:\/\/api-accelerate\.hellotalk8\.com(?::443)?\/education\/student\/v2\/course\/profile_banner\/?(?:\?|$) 'if (try (.status == 0 and (.data | type) == "object" and (.data.show | type) == "boolean" and (.data | has("banner"))) catch false) then .data.show = false | .data.banner = null else . end'
+http-response-jq ^https:\/\/api-accelerate\.hellotalk8\.com(?::443)?\/profile\/v2\/me\/?(?:\?|$) 'del(.data.toolbar)'
+
+[Script]
+HT-Partner-1256 = type=http-request,pattern=^https:\/\/adx-vg-req\.mossru\.com(?::443)?\/request\/?(?:\?|$),requires-body=1,timeout=3,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/hellotalk/hellotalk-partner-1256.js
+
+[MITM]
+hostname = %APPEND% api-accelerate.hellotalk8.com, ali-global-cdn.hellotalk8.com, hk-head-cdn.hellotalk8.com, api.firwinds.site, net.mtgglobals.com, api.mosspf.net, api.haobird.site, creatives.irosig.io, gdl.ibl-video.site, adx.mosspf.net, api-global.hellotalk8.com, api.hellotalk8.com, ali-hk-cdn.hellotalk8.com, cdn-global.hellotalk8.com, cdn-cn.hellotalk8.com, adx.mossru.com, api.maxesads.com, adx-vg-req.mossru.com

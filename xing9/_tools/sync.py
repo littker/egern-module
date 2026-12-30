@@ -55,17 +55,63 @@ def loon_to_surge(text, slug):
     if args:
         out.append("#!arguments=" + ",".join(f"{k}:{v}" for k, v, _ in args))
         out.append("#!arguments-desc=" + "\\n".join(f"{k}:{t}" for k, _, t in args))
-    url_rewrites, header_rewrites, body_rewrites, scripts = [], [], [], []
+    url_rewrites, header_rewrites, body_rewrites, scripts, map_locals = [], [], [], [], []
     for line in sections.get("rewrite", []):
         m = re.match(r"^request if \$\{url\} ~= /(.+?)/[a-z]* then reject_dict\(\d+\)$", line)
         if m:
             url_rewrites.append(f"{m.group(1)} - reject-dict")
+            continue
+        m = re.search(r"\$\{url\} ~= /(.+?)/(?=[a-z]*\s*(?:&&|then))", line)
+        pat = m.group(1) if m else None
+        if pat and "response.json.delete(" in line and "[" not in line.split("response.json.delete(", 1)[1]:
+            mm = re.search(r'response\.json\.delete\("([^"]+)"\)', line)
+            if mm:
+                body_rewrites.append(f"http-response-jq {pat} 'del(.{mm.group(1)})'")
+                continue
+        if pat and "response.json.jq(" in line:
+            jq = line.split("response.json.jq(", 1)[1].rstrip()
+            jq = jq[:-1] if jq.endswith(")") else jq
+            jq = jq.strip().strip("`")
+            if jq.startswith('"') and jq.endswith('"'):
+                jq = jq[1:-1].replace('\\"', '"')
+            body_rewrites.append(f"http-response-jq {pat} '{jq}'")
+            continue
+        if pat and "response.json.replace(" in line:
+            mm = re.search(r'response\.json\.replace\("([^"]+)",\s*"([^"]*)"\)', line)
+            if mm:
+                body_rewrites.append(f"http-response-jq {pat} '.{mm.group(1)} = {mm.group(2) or chr(34)+chr(34)}'")
+                continue
+        if pat and "response.body.mock(" in line:
+            mm = re.search(r'response\.body\.mock\("(\w+)",\s*`([^`]*)`,\s*(\d+)(?:,\s*\w+)?\)', line) or \
+                 re.search(r'response\.body\.mock\("(\w+)",\s*"([^"]*)"(?:,\s*(\d+))?(?:,\s*\w+)?\)', line)
+            if mm:
+                kind, data, status = mm.group(1), mm.group(2), mm.group(3) or "200"
+                if kind == "json":
+                    map_locals.append(f'{pat} data-type=text data="{data}" status-code={status} header="Content-Type:application/json"')
+                else:
+                    map_locals.append(f'{pat} data-type=base64 data="{data}" status-code={status}')
+                continue
+        if pat and "then reject(" in line and '"' in line.split("then reject(", 1)[1]:
+            mm = re.search(r'then reject\((\d+),\s*"(.*)"\)$', line)
+            if mm:
+                data = mm.group(2).replace('\\"', '"')
+                map_locals.append(f'{pat} data-type=text data="{data}" status-code={mm.group(1)} header="Content-Type:application/json"')
+                continue
+        if pat and re.search(r"then reject(?:\(\d+\))?$", line):
+            url_rewrites.append(f"{pat} - reject")
+            continue
+        if pat and "response.body.replace(" in line:
+            out.append(f"# dropped(body.replace 注入未映射): {pat}")
             continue
         m = re.match(r'^response if \$\{url\} ~= /(.+?)/[a-z]* then response\.json\.delete\(\[(.*)\]\)$', line)
         if m:
             paths = [p.strip().strip('"\'') for p in m.group(2).split(",")]
             jq = "del(" + ", ".join("." + p for p in paths) + ")"
             body_rewrites.append(f"http-response-jq {m.group(1)} '{jq}'")
+            continue
+        m = re.match(r"^(\S+) response-body-json-jq '(.+)'$", line)
+        if m:
+            body_rewrites.append(f"http-response-jq {m.group(1)} '{m.group(2)}'")
             continue
         m = re.match(r"^(\S+) header-replace (\S+) (.+)$", line)
         if m:
@@ -82,11 +128,21 @@ def loon_to_surge(text, slug):
             continue
         out.append(f"# dropped(未映射 Rewrite): {line}")
     for line in sections.get("script", []):
-        m = re.match(r'^response if \$\{url\} ~= /(.+?)/[a-z]* then script\("([^"]+)"(?:\s*,\s*\{(.+)\})?\) with (.+)$', line)
+        m = re.match(r'^cron "([^"]+)" then script\("([^"]+)"\) with (.+)$', line)
         if m:
-            pat, url, argobj, opts = m.groups()
+            cron_expr, url, opts = m.groups()
+            tag = re.search(r'tag="([^"]+)"', opts)
+            parts = [f'type=cron', f'cronexp="{cron_expr}"', f"script-path={url}"]
+            tm = re.search(r"timeout=(\d+)", opts)
+            if tm:
+                parts.append(f"timeout={tm.group(1)}")
+            scripts.append(f"{tag.group(1) if tag else slug} = " + ",".join(parts))
+            continue
+        m = re.match(r'^(request|response) if .*\$\{url\} ~= /(.+?)/(?=[a-z]*\s*(?:&&|then)).* then script\("([^"]+)"(?:\s*,\s*\{(.+)\})?\) with (.+)$', line)
+        if m:
+            direction, pat, url, argobj, opts = m.groups()
             keys = re.findall(r"\$\{(\w+)\}", argobj or "")
-            parts = [f"type=http-response", f"pattern={pat}"]
+            parts = [f"type=http-{direction}", f"pattern={pat}"]
             if "requires_body=true" in opts:
                 parts.append("requires-body=1")
             if "binary_body_mode=true" in opts:
@@ -131,6 +187,8 @@ def loon_to_surge(text, slug):
         out += ["", "[Header Rewrite]"] + header_rewrites
     if body_rewrites:
         out += ["", "[Body Rewrite]"] + body_rewrites
+    if map_locals:
+        out += ["", "[Map Local]"] + map_locals
     if scripts:
         out += ["", "[Script]"] + scripts
     mitm = sections.get("mitm") or sections.get("mitm".lower()) or []

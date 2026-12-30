@@ -1,0 +1,30 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/soul-sidebar-hide.plugin
+# 原作者 nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=Soul 侧边栏模块隐藏
+#!desc=隐藏 Soul 侧边栏底部模块 + 顶部虚拟AI好友 + 语音房底部入口 + 房间推广卡片，屏蔽 Soul 广告系统与 H5 活动页面
+#!author=nono
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/Soul.png
+
+[Rule]
+DOMAIN-SUFFIX,ssp.soulapp.cn,REJECT
+DOMAIN-SUFFIX,soul-ad.soulapp.cn,REJECT
+DOMAIN-SUFFIX,s2-cdn.soulapp.cn,REJECT
+
+[URL Rewrite]
+^https:\/\/activity\.soulapp\.cn\/commercial\/room\/resources - reject-dict
+
+[Body Rewrite]
+http-response-jq ^https:\/\/api-user\.soulapp\.cn\/sidebar\/config(?:\?.*)?$ '.data.bottomFunction = [] | del(.data.topFunction[].functions[] | select(.code == "AI_PARTNER"))'
+http-response-jq ^https:\/\/chat-live\.soulapp\.cn\/official\/scene\/module(?:\?.*)?$ 'del(.data[] | select(.positionDetailCode == "NewUX_Activity_Icon" or .positionDetailCode == "NewUX__BOTTOM_PACKAGE_UI" or .positionDetailCode == "NewUX_BOTTOM_LOTTERY_UI" or .positionDetailCode == "New-Activity-icon" or .positionDetailCode == "CHAT_BOTTOM_PACKAGE_UI" or .positionDetailCode == "CHAT_BOTTOM_LOTTERY_UI" or .positionDetailCode == "GROUP_CHAT_ROOM_BOTTOM_ACTIVITY" or .positionDetailCode == "TOP_RIGHT_CORNER_BANNER_1" or .positionDetailCode == "TOP_RIGHT_CORNER_BANNER_2" or .positionDetailCode == "TOP_RIGHT_CORNER_BANNER_3" or .positionDetailCode == "TOP_RIGHT_CORNER_BANNER_5"))'
+http-response-jq ^https:\/\/api-user\.soulapp\.cn\/furion\/position\/content(?:\?.*)?$ 'del(.data[] | select(.positionDetailCode == "GROUP_MEMBERS_FUN_PLAY_CARD_1" or .positionDetailCode == "GROUP_MEMBERS_FUN_PLAY_CARD_4" or .positionDetailCode == "GROUP_MEMBERS_FUN_PLAY_CARD_6" or .positionDetailCode == "GROUP_MEMBERS_FUN_PLAY_CARD_7" or .positionDetailCode == "GROUP_MEMBERS_FUN_PLAY_CARD_8" or .positionDetailCode == "GROUP_MEMBERS_FLASH_SALE_CARD_12"))'
+http-response-jq ^https:\/\/api-a\.soulapp\.cn\/soul\/global\/popup\/allConfig(?:\?.*)?$ 'del(.data.Square_MusicAdviceDialogTask)'
+http-response-jq ^https:\/\/post\.soulapp\.cn\/square\/pop\/window\/switch(?:\?.*)?$ '.data.popSwitch = 0'
+http-response-jq ^https:\/\/post\.soulapp\.cn\/squareCornerConfig(?:\?.*)?$ '.data.leftIcon.dayUrl = "" | .data.leftIcon.nightUrl = ""'
+http-response-jq ^https:\/\/api-ucc\.soulapp\.cn\/app\/apollo\/config(?:\?.*)?$ '.data.globalConfig.chat_music_bar_v2_open = "false"'
+http-response-jq ^https:\/\/post\.soulapp\.cn\/casual\/audio\/classify\/rec(?:\?.*)?$ 'if (.data.data? | type) == "array" then .data.data = [] else . end'
+http-response-jq ^https:\/\/activity\.soulapp\.cn\/activity\/limitGift\/getIconInfo(?:\?.*)?$ 'if .data.hitLimitGiftBag? == 1 then .data.hitLimitGiftBag = 0 | .data.iconStatus = 0 elif .data.iconStatus? == 1 then .data.iconStatus = 0 else . end'
+http-response-jq ^https:\/\/api-a\.soulapp\.cn\/user\/chat\/package\/show(?:\?.*)?$ 'if (.data | type) == "object" and .data.packageId == "CHAT_LIMIT_BAG" and .data.title == "群聊首充大礼包" then .data = null else . end'
+http-response-jq ^https:\/\/activity\.soulapp\.cn\/sorcerer\/config(?:\?.*)?$ 'if .data.name? == "魔法模式" and .data.inEffect? == true then .data.inEffect = false else . end'
+
+[MITM]
+hostname = %APPEND% api-user.soulapp.cn, chat-live.soulapp.cn, api-a.soulapp.cn, post.soulapp.cn, api-ucc.soulapp.cn, activity.soulapp.cn, 47.75.72.47

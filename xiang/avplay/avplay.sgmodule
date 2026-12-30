@@ -1,0 +1,13 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/AvPlay.plugin
+# 原作者 nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=AvPlay 横幅广告屏蔽
+#!desc=屏蔽 AvPlay 全部广告：首页轮播横幅（xuxian-*，15 张）+ 视频详情页 PikPak/飞鸟下载器推广
+#!author=nono
+#!homepage=https://www.javrocket.top
+#!icon=https://www.javrocket.top/art/app_icon.png
+
+[Body Rewrite]
+http-response-jq ^https:\/\/www\.javrocket\.top\/avplayground_config\.json '.ads.data = []'
+
+[MITM]
+hostname = %APPEND% www.javrocket.top

@@ -1,0 +1,15 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/xiamenair-hide.plugin
+# 原作者 @nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=厦航去广告
+#!desc=厦门航空 App：去开屏广告 + 首页顶部轮播 + 旅行时空/厦航商城/精彩厦航三个板块（抓包 920 验证，2026-12-10）
+#!author=@nono
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/d0/b1/95/d0b1957f-e6e4-3d03-b120-9bba65084f41/AppIcon-1x_U007emarketing-0-8-0-85-220-0.png/256x256bb.jpg
+
+[Body Rewrite]
+http-response-jq ^https:\/\/csapi-2a\.xiamenair\.cn\/mobile-starter\/StartAD\/getStartAD '.result = {}'
+http-response-jq ^https:\/\/csapi-2a\.xiamenair\.cn\/mobile-starter\/fwdt\/getMainPageInfo '.result = []'
+http-response-jq ^https:\/\/csapi-2a\.xiamenair\.cn\/mobile-starter\/findOutBannerController\/getfindOutBannerDetailByPosList '.result = {}'
+http-response-jq ^https:\/\/csapi-2a\.xiamenair\.cn\/general\/notice\/columnsByClientId '.result |= map(if .classId == "05" then .latestMsgTitle = "" | .unReadMsgCount = 0 else . end)'
+
+[MITM]
+hostname = %APPEND% csapi-2a.xiamenair.cn

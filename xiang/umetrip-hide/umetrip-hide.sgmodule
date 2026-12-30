@@ -1,0 +1,23 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/umetrip-hide.plugin
+# 原作者 nono、杏九，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=航旅纵横精简 · SNS 域名拦截 V2
+#!desc=拒绝 SNS 两个主机的全部连接，可能影响其他社交内容。替换旧版。
+#!author=nono、杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/da/75/f6/da75f662-e6f4-20db-777b-a047ca7dd497/AppIcon-0-0-1x_U007emarketing-0-7-0-85-220.png/256x256bb.jpg
+
+[Rule]
+DOMAIN,sns.umetrip.com,REJECT
+DOMAIN,sns.umetrip.com.cn,REJECT
+DOMAIN,sensors.umetrip.com.cn,REJECT
+DOMAIN,analytics.umetrip.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/(discardrp|startup)\.umetrip\.com\/gateway\/api\/umetrip\/native - reject
+^https?:\/\/oss\.umetrip\.com\/fs\/advert\/polite - reject-dict
+
+[Script]
+Umetrip-req-rank-v2 = type=http-request,pattern=^https?:\/\/umeflightstatus\.umetrip\.com(?::443)?\/gateway\/api\/umetrip\/native\/?(?:\?|$),timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/umetrip-hide/umetrip-req-rank-v2.js
+Umetrip-home-my-trim = type=http-response,pattern=^https?:\/\/(bkclient|umerp|home|umehome|appmsg|airticket|hotel|train|car)\.umetrip\.com(\.cn)?(?::443)?\/gateway\/api\/umetrip\/native(?:\?.*)?$,requires-body=1,binary-body-mode=1,timeout=30,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/umetrip-hide/umetrip-trim.js
+
+[MITM]
+hostname = %APPEND% umeflightstatus.umetrip.com, umerp.umetrip.com, umerp.umetrip.com.cn, home.umetrip.com, bkclient.umetrip.com.cn, discardrp.umetrip.com, startup.umetrip.com, oss.umetrip.com, umehome.umetrip.com, appmsg.umetrip.com, airticket.umetrip.com, hotel.umetrip.com, train.umetrip.com, car.umetrip.com

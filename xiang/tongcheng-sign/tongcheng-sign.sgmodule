@@ -1,0 +1,13 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/tongcheng-sign.plugin
+# 原作者 Nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=同程旅行签到
+#!desc=每天 8:35 自动签到，首次打开领福利页存完整请求
+#!author=Nono
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/ba/d0/22/bad022ff-6ee5-d912-3d4f-74069c714936/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/256x256bb.jpg
+
+[Script]
+TongchengSign-save = type=http-request,pattern=^https:\/\/app\.17u\.cn\/welfarecenter\/index\/signIndex,requires-body=1,binary-body-mode=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/tongcheng-sign/tongcheng-sign.js
+TongchengSign = type=cron,cronexp="35 8 * * *",script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/tongcheng-sign/tongcheng-sign.js,timeout=30
+
+[MITM]
+hostname = %APPEND% app.17u.cn

@@ -1,0 +1,13 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/taobao-coin-sign.plugin
+# 原作者 Nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=淘宝淘金币签到
+#!desc=每天 8:40 自动签到，首次手动签一次存请求
+#!author=Nono
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c3/c7/3a/c3c73a01-14c9-650a-1a47-98baecef9801/AppIcon-0-0-1x_U007emarketing-0-10-0-85-220.png/256x256bb.jpg
+
+[Script]
+TaobaoCoinSign-save = type=http-request,pattern=^https:\/\/guide-acs\.m\.taobao\.com\/gw\/mtop\.coingame\.collect\.reward,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/taobao-coin-sign/taobao-coin-sign.js
+TaobaoCoinSign = type=cron,cronexp="40 8 * * *",script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/taobao-coin-sign/taobao-coin-sign.js,timeout=30
+
+[MITM]
+hostname = %APPEND% guide-acs.m.taobao.com

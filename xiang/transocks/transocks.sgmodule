@@ -1,0 +1,32 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/transocks.plugin
+# 原作者 xiang-0925，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=穿梭 Transocks 去广告与热点精简 V5 · 邀请 VIP 弹窗测试
+#!desc=新增邀请好友 VIP 弹窗试验过滤，实际下发字段尚未确认。借鉴 FOB WiFi 的 internal-ads 列表清空方法，若两款应用共享此接口则同时生效。合并移动广告、网页广告、广告统计和热点内容规则。Google 和 Moloco 广告接口为多个应用共用，可能影响其他应用的激励广告。底栏图标可能保留。需启用复写和 MitM。
+#!author=杏九
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/f3/19/02/f3190297-27e2-ccba-0679-e1bc3eeed4ab/AppIcon-0-0-1x_U007epad-0-1-0-85-220.png/256x256bb.jpg
+
+[Rule]
+DOMAIN-SUFFIX,mosspf.net,REJECT
+DOMAIN-SUFFIX,catsonictp.com,REJECT
+DOMAIN-SUFFIX,hookspf.com,REJECT
+DOMAIN-SUFFIX,rfvgcross.com,REJECT
+
+[URL Rewrite]
+^https?://cdn-f\.adsmoloco\.com(?::443)?/fpa/[^/?]+/source/index\.html(?:\?|$) - reject
+^https?://noti-us\.adsmoloco\.com(?::443)?/creative/signal/?(?:\?|$) - reject
+^https://googleads\.g\.doubleclick\.net(?::443)?/mads/gma/?(?:\?|$) - reject
+^https?://tpc\.googlesyndication\.com(?::443)?/simgad/[^?]+(?:\?|$) - reject
+^https?://googleads\.g\.doubleclick\.net(?::443)?/pagead/(?:ads/?|html/[^?]+/zrt_lookup[^/?]*\.html)(?:\?|$) - reject
+^https?://pagead2\.googlesyndication\.com(?::443)?/pagead/(?:js/adsbygoogle\.js|managed/js/adsense/[^/?]+/show_ads_impl[^/?]*\.js)(?:\?|$) - reject
+^https?://googleads\.g\.doubleclick\.net(?::443)?/pagead/(?:adview|interaction)/?(?:\?|$) - reject
+^https?://pagead2\.googlesyndication\.com(?::443)?/(?:pagead/(?:gen_204|sodar)|pcs/activeview)/?(?:\?|$) - reject
+^https?://transocks-client-3\.ap-northeast-1\.log\.aliyuncs\.com(?::443)?/logstores/client_ad/shards/lb/?(?:\?|$) - reject
+^https?:\/\/www\.transocks\.org(?::443)?\/(?:hotpot|site\/hotspot)\/ - reject-dict
+^https?:\/\/abscf2\.fobwifi\.com\/api\/1\/app\/(?:ads-config|popups) - reject-dict
+
+[Body Rewrite]
+http-response-jq ^https?://abscf2\.fobwifi\.com(?::(?:80|443))?/api/2/internal-ads/?(?:\?|$) 'if (.list? | type) == "array" then .list = [] else . end | def invited: type=="object" and (tostring|test("邀请好友.{0,8}穿梭|赚穿梭VIP|/payment/invite|transocks://invite|invite[_-]?friends?[_-]?(vip|reward)";"i")); def pop: test("^(home|index|launch|activity|invite|ad)?[_-]?(popup|popwin|dialog|popwindow|pop_up|popup_ad|弹窗)([_-]?(ad|ads|list|info|config|s))?$";"i"); walk(if type=="object" then with_entries(if (.key|pop) then (if (.value|type)=="array" then .value |= map(select(invited|not)) elif (.value|invited) then empty else . end) else . end) elif type=="array" then map(select((invited and ((.type? // .position? // .place? // .style? // "")|tostring|pop))|not)) else . end)'
+http-response-jq ^https?://(?:abscf2\.fobwifi\.com/api/[0-9]+|www\.transocks\.(?:com|org)/site)/(?:app/)?(?:static-data|home-config|popup|popups|popup-ads|ad-config)/?(?:\?|$) 'def invited: type=="object" and (tostring|test("邀请好友.{0,8}穿梭|赚穿梭VIP|/payment/invite|transocks://invite|invite[_-]?friends?[_-]?(vip|reward)";"i")); def pop: test("^(home|index|launch|activity|invite|ad)?[_-]?(popup|popwin|dialog|popwindow|pop_up|popup_ad|弹窗)([_-]?(ad|ads|list|info|config|s))?$";"i"); walk(if type=="object" then with_entries(if (.key|pop) then (if (.value|type)=="array" then .value |= map(select(invited|not)) elif (.value|invited) then empty else . end) else . end) elif type=="array" then map(select((invited and ((.type? // .position? // .place? // .style? // "")|tostring|pop))|not)) else . end)'
+
+[MITM]
+hostname = %APPEND% www.transocks.com, abscf2.fobwifi.com, cdn-f.adsmoloco.com, noti-us.adsmoloco.com, tpc.googlesyndication.com, googleads.g.doubleclick.net, pagead2.googlesyndication.com, transocks-client-3.ap-northeast-1.log.aliyuncs.com, www.transocks.org

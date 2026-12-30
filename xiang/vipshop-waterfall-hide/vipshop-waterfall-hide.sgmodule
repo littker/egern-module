@@ -1,0 +1,12 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/vipshop-waterfall-hide.plugin
+# 原作者 nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=唯品会购物车我的瀑布流隐藏
+#!desc=隐藏购物车和我的中心下面的商品瀑布流（scene_data 回包清空 floor_list 等，首页 channel/data 不受影响）。抓包 954 验证，纯改写无脚本。
+#!author=nono
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/7f/8b/36/7f8b3603-05b4-0a0d-1772-ad14e79a29f6/AppIcon-0-0-1x_U007epad-0-1-0-sRGB-85-220.png/256x256bb.jpg
+
+[Body Rewrite]
+http-response-jq ^https?:\/\/mapi\.appvipshop\.com\/vips-mobile\/rest\/layout\/channel_b\/scene_data '.data.data |= (.floor_list = [] | .otdProductList = [] | .eventList = [] | .feedsParams = [] | del(.load_more_token))'
+
+[MITM]
+hostname = %APPEND% mapi.appvipshop.com

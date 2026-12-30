@@ -1,0 +1,13 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/meituan-coupon-sign.plugin
+# 原作者 Nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=美团每日领券
+#!desc=每天 8:30 自动领券，首次手动领一次存请求
+#!author=Nono
+#!icon=https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8d/a7/7a/8da77abf-ab16-05f2-9968-4664e0376795/AppIcon-0-0-1x_U007emarketing-0-0-0-7-0-0-sRGB-85-220.png/256x256bb.jpg
+
+[Script]
+MeituanCoupon-save = type=http-request,pattern=^https:\/\/market\.waimai\.meituan\.com\/rights\/memberLevelRights\/drawCoupon,requires-body=1,timeout=10,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/meituan-coupon-sign/meituan-coupon-sign.js
+MeituanCoupon = type=cron,cronexp="30 8 * * *",script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/meituan-coupon-sign/meituan-coupon-sign.js,timeout=30
+
+[MITM]
+hostname = %APPEND% market.waimai.meituan.com

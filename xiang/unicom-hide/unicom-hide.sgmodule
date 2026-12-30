@@ -1,0 +1,44 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/unicom-hide.plugin
+# 原作者 nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=联通精简
+#!desc=隐藏中国联通 App 首页与“我的”页全部可拦模块（含钱包、积分）；屏蔽 AI 客服通通与悬浮按钮
+#!author=nono
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/ChinaUnicom.png
+
+[Rule]
+DOMAIN-SUFFIX,cc.10010.com,REJECT
+URL-REGEX,^https://card\.10010\.com/terminalPro/homepage,REJECT
+URL-REGEX,^https://m\.client\.10010\.com/clientIndex/api/v1/index/getLiveLink,REJECT
+URL-REGEX,^https://m\.client\.10010\.com/mobileService/activity/homePopUpActivityNew\.htm,REJECT
+
+[Body Rewrite]
+http-response-jq ^https:\/\/m\.client\.10010\.com\/search_service\/search\/searchScrollWord(?:\?.*)?$ '. as $o | reduce (keys_unsorted[] | select(. != "code" and . != "message")) as $k ($o; .[$k] = [])'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexCfig(?:\/.*)?$ '.data.indexHeadTabOpenFlag = false | .data.indexSelectedTabOpenFlag = false | .data.kaiPingShowFlag = 0 | .data.signUrl = "" | .data.signImg = "" | .data.signedImg = "" | .data.signDiffImg = "" | .data.blackBarOpenFlag = false | .data.esimIphoneTitle = "" | .data.esimIphoneJumpUrl = "" | .data.esimPadTitle = "" | .data.esimPadJumpUrl = "" | .data.esimPadSwitchFlag = "0"'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/v1\/api\/query517Active(?:\?.*)?$ '.data.carouselFlag = false | .data.central = []'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexExclusiveOffers(?:\/.*)?$ '.data.title = "" | .data.viceTitle = "" | .data.broadbandContent = ""'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/mobileserviceNine\/api\/v1\/homeService\/getServiceHomeMarketingBits(?:\?.*)?$ '.data.hiddenTop = true | .data.hiddenBottom = true | .data.topList = [] | .data.bottomList = []'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/v1\/api\/serviceReminder(?:\?.*)?$ '.data = {}'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/v1\/api\/queryBroadbandRenewalData(?:\?.*)?$ '.data = {}'
+http-response-jq ^https:\/\/m\.10010\.com\/mall-access\/mall\/homePage\/brandFloor(?:\?.*)?$ '.data = []'
+http-response-jq ^https:\/\/m\.10010\.com\/mall-order\/query\/newFirstPage(?:\?.*)?$ '.data = {}'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryIndexWaterfall(?:\/.*)?$ '.data.scoreSwitch = false'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/v1\/api\/queryPushMessage(?:\?.*)?$ '.data.respBody.announcementData = []'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/getDataFromService\?.*methodType=topAdGet.*$ '.data = []'
+http-response-jq ^https:\/\/m\.10010\.com\/decoration-data\/scaffold\/queryNewHomePageidShowData(?:\?.*)?$ '.data |= map(.pageContent |= map(select(.name == "金刚区模块")))'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/api\/v1\/index\/queryOMO(?:\/.*)?$ '.data.omoOpenFlag = 0 | .data.omoCarousel = 0 | .data.queryOMOHotRecommendDataFlag = false'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientIndex\/homefusion\/fuInter(?:\?.*)?$ '.["HomeFusion.backGroundQuery"].result = [] | .["HomeFusion.fuchuangAdv_A8"].advCntList = []'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/mobileserviceimportant\/customer\/querySmartServicekhd\.htm(?:\?.*)?$ '.data = {}'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/myWallet(?:\?.*)?$ '.data.payShowFlag = false | .data.firstPlace = {} | .data.secendPlace = {} | .data.thirdPlace = {} | .data.fourPlace = {}'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/myPoints(?:\?.*)?$ '.data.myPointsShowFlag = false | .data.goodsList = [] | .data.availablescore = 0'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/myColorfulRingtone(?:\?.*)?$ '.data.goodsList = [] | .data.showFlag = false'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/myRecommend(?:\?.*)?$ '.data.myRecommendShowFlag = false'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/copywritingAdvertisement(?:\?.*)?$ '.data.pageList = []'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/aggregateFloorConfig(?:\?.*)?$ '.data.moduleFlag = false | .data.moduleConfigFlag = false'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/aggregateFloorData(?:\?.*)?$ '.data = {}'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/newUserInfo(?:\?.*)?$ '.data.myPackageConfiguration = {} | .data.userInfoData = {} | .data.contractBuriedPointVO = {}'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/precisionKeyAndActivity(?:\?.*)?$ '.data = {}'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/clientMyPage\/v1\/api\/getDeviceInfo(?:\?.*)?$ '.data.showRedDotFlag = "0" | .data.rightData = [] | .data.leftData.deviceMarketShow = false'
+http-response-jq ^https:\/\/m\.client\.10010\.com\/mobileService\/activity\/getClientNoticeProIds\.htm(?:\?.*)?$ '.data.ids = [] | .data.count = 0'
+
+[MITM]
+hostname = %APPEND% m.client.10010.com, m.10010.com

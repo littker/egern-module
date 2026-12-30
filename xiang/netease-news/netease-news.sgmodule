@@ -1,0 +1,28 @@
+# 由 xiang/_tools/sync.py 同步生成，勿手改。来源: Loon 版转换 https://github.com/xiang-0925/Loon-Plugins/blob/main/netease-news.plugin
+# 原作者 nono，目录 https://xiang-0925.github.io/Loon-Plugins/
+#!name=网易新闻
+#!desc=网易新闻合集：屏蔽视频流/社区接口与视频文件，隐藏直播频道，精简“我的”页，每日自动签到
+#!author=nono
+#!icon=https://raw.githubusercontent.com/luestr/IconResource/main/App_icon/120px/NeteaseNews.png
+
+[Rule]
+URL-REGEX,^https?://(?:b-)?gw\.m\.163\.com/nc/api/v2/feed/dynamic/video-normal-list,REJECT
+URL-REGEX,^https?://(?:b-)?gw\.m\.163\.com/nc/api/v1/feed/dynamic/video-channel-list,REJECT
+URL-REGEX,^https?://(?:b-)?gw\.m\.163\.com/nc/api/v1/feed/dynamic/community-list,REJECT
+URL-REGEX,^https?://(?:b-)?gw\.m\.163\.com/nc-reader/api/v[0-9]+/easy/rec,REJECT
+DOMAIN,flv13.bn.netease.com,REJECT
+DOMAIN,flv0.bn.netease.com,REJECT
+
+[URL Rewrite]
+^https?:\/\/gw\.m\.163\.com\/gentie-web\/api\/v\d+\/quote\/comment\/count - reject-dict
+
+[Script]
+NetEase-sign-save = type=http-request,pattern=^https?:\/\/c\.m\.163\.com\/uc\/api\/sign\/v3\/commit,requires-body=1,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/netease-news/netease-sign.js
+NetEase-sign-cron = type=cron,cronexp="15 9 * * *",script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/netease-news/netease-sign.js
+网易新闻我的页精简 = type=http-response,pattern=^https:\/\/gw\.m\.163\.com\/(commons-user-config\/api\/v2\/commons\/config\/user\/global|commons-user-main\/api\/v1\/commons\/user\/profile\/(main|signTask)),requires-body=1,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/netease-news/netease-my-page.js
+网易新闻文章页模块隐藏 = type=http-response,pattern=^https:\/\/gw\.m\.163\.com\/(nc\/api\/v1\/article\/query-search-words|gentie-web\/api\/v3\/products\/.*\/app\/comments\/detail),requires-body=1,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/netease-news/netease-article-modules.js
+网易新闻顶部频道 = type=http-response,pattern=^https:\/\/(?:b-)?gw\.m\.163\.com\/nc-gateway\/api\/v1\/topicset\/ios\/topicsetList,requires-body=1,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/netease-news/netease-rewrite.js
+网易新闻改写脚本 = type=http-response,pattern=^https:\/\/(?:(?:b-)?gw\.m\.163\.com\/(?:nc\/api\/v1\/search\/hot-word|nc-reader\/api\/v2\/category\/tabList|nc-reader\/api\/v1\/motif\/action\/relatedMotifList|nc-notify\/api\/v1\/notify\/homeunreadbubble)|c\.m\.163\.com\/nc\/gl\/newsclient\/ft),requires-body=1,script-path=https://raw.githubusercontent.com/littker/egern-module/main/xiang/netease-news/netease-rewrite.js
+
+[MITM]
+hostname = %APPEND% gw.m.163.com, b-gw.m.163.com, c.m.163.com

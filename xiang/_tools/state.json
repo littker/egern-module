@@ -1,0 +1,182 @@
+{
+ "upstream": "https://github.com/xiang-0925/Loon-Plugins",
+ "commit": "1f88199c438863227e5ebb58a9b6c63c69be679d",
+ "count": 20,
+ "plugins": [
+  {
+   "slug": "avplay",
+   "name": "AvPlay 横幅广告屏蔽",
+   "source_file": "AvPlay.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/avplay/avplay.sgmodule"
+  },
+  {
+   "slug": "didi-chuxing",
+   "name": "滴滴出行 · 大陆首页 1078",
+   "source_file": "didi-chuxing.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/didi-chuxing/didi-chuxing.sgmodule"
+  },
+  {
+   "slug": "hellotalk",
+   "name": "HelloTalk 去广告与界面精简 1267",
+   "source_file": "hellotalk.plugin",
+   "scripts": [
+    "hellotalk-partner-1256.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/hellotalk/hellotalk.sgmodule"
+  },
+  {
+   "slug": "meituan-coupon-sign",
+   "name": "美团每日领券",
+   "source_file": "meituan-coupon-sign.plugin",
+   "scripts": [
+    "meituan-coupon-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/meituan-coupon-sign/meituan-coupon-sign.sgmodule"
+  },
+  {
+   "slug": "meituan",
+   "name": "美团去广告精简稳定版",
+   "source_file": "meituan.plugin",
+   "scripts": [
+    "meituan-travel-req.js",
+    "meituan-travel-trim.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/meituan/meituan.sgmodule"
+  },
+  {
+   "slug": "netease-news",
+   "name": "网易新闻",
+   "source_file": "netease-news.plugin",
+   "scripts": [
+    "netease-article-modules.js",
+    "netease-my-page.js",
+    "netease-rewrite.js",
+    "netease-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/netease-news/netease-news.sgmodule"
+  },
+  {
+   "slug": "pdd-sign",
+   "name": "拼多多打卡签到",
+   "source_file": "pdd-sign.plugin",
+   "scripts": [
+    "pdd-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/pdd-sign/pdd-sign.sgmodule"
+  },
+  {
+   "slug": "pinduoduo",
+   "name": "拼多多去广告合并版",
+   "source_file": "pinduoduo.plugin",
+   "scripts": [
+    "PDDPure.v15.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/pinduoduo/pinduoduo.sgmodule"
+  },
+  {
+   "slug": "quark-scan-sign",
+   "name": "夸克扫描王签到",
+   "source_file": "quark-scan-sign.plugin",
+   "scripts": [
+    "quark-scan-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/quark-scan-sign/quark-scan-sign.sgmodule"
+  },
+  {
+   "slug": "quark-sign",
+   "name": "夸克网盘每日签到",
+   "source_file": "quark-sign.plugin",
+   "scripts": [
+    "quark-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/quark-sign/quark-sign.sgmodule"
+  },
+  {
+   "slug": "soul-sidebar-hide",
+   "name": "Soul 侧边栏模块隐藏",
+   "source_file": "soul-sidebar-hide.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/soul-sidebar-hide/soul-sidebar-hide.sgmodule"
+  },
+  {
+   "slug": "taobao-coin-sign",
+   "name": "淘宝淘金币签到",
+   "source_file": "taobao-coin-sign.plugin",
+   "scripts": [
+    "taobao-coin-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/taobao-coin-sign/taobao-coin-sign.sgmodule"
+  },
+  {
+   "slug": "tongcheng-ads-block",
+   "name": "同程旅行 去广告与酒店机票火车票精简",
+   "source_file": "tongcheng-ads-block.plugin",
+   "scripts": [
+    "tongcheng-flight-insurance.js",
+    "tongcheng-mileage-1274.js",
+    "tongcheng-rent-coupon.js",
+    "tongcheng-rent-home.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/tongcheng-ads-block/tongcheng-ads-block.sgmodule"
+  },
+  {
+   "slug": "tongcheng-sign",
+   "name": "同程旅行签到",
+   "source_file": "tongcheng-sign.plugin",
+   "scripts": [
+    "tongcheng-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/tongcheng-sign/tongcheng-sign.sgmodule"
+  },
+  {
+   "slug": "transocks",
+   "name": "穿梭 Transocks 去广告与热点精简 V5 · 邀请 VIP 弹窗测试",
+   "source_file": "transocks.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/transocks/transocks.sgmodule"
+  },
+  {
+   "slug": "umetrip-hide",
+   "name": "航旅纵横精简 · SNS 域名拦截 V2",
+   "source_file": "umetrip-hide.plugin",
+   "scripts": [
+    "umetrip-req-rank-v2.js",
+    "umetrip-trim.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/umetrip-hide/umetrip-hide.sgmodule"
+  },
+  {
+   "slug": "unicom-hide",
+   "name": "联通精简",
+   "source_file": "unicom-hide.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/unicom-hide/unicom-hide.sgmodule"
+  },
+  {
+   "slug": "unicom-tag36",
+   "name": "中国联通 · 净化与签到",
+   "source_file": "unicom-tag36.plugin",
+   "scripts": [
+    "unicom-ad-clean.js",
+    "unicom-sign.js"
+   ],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/unicom-tag36/unicom-tag36.sgmodule"
+  },
+  {
+   "slug": "vipshop-waterfall-hide",
+   "name": "唯品会购物车我的瀑布流隐藏",
+   "source_file": "vipshop-waterfall-hide.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/vipshop-waterfall-hide/vipshop-waterfall-hide.sgmodule"
+  },
+  {
+   "slug": "xiamenair-hide",
+   "name": "厦航去广告",
+   "source_file": "xiamenair-hide.plugin",
+   "scripts": [],
+   "module_url": "https://raw.githubusercontent.com/littker/egern-module/main/xiang/xiamenair-hide/xiamenair-hide.sgmodule"
+  }
+ ]
+}
